@@ -1,0 +1,116 @@
+
+==== NDVI por especie ====
+
+	Kruskal-Wallis rank sum test
+
+data:  pol[[v]] by factor(pol$Especie)
+Kruskal-Wallis chi-squared = 17.237, df = 3, p-value = 0.0006316
+
+
+	Pairwise comparisons using Wilcoxon rank sum exact test 
+
+data:  pol[[v]] and pol$Especie 
+
+   CA    ES    LC   
+ES 0.965 -     -    
+LC 0.004 0.201 -    
+QS 0.011 0.301 0.070
+
+P value adjustment method: holm 
+
+==== NDWI por especie ====
+
+	Kruskal-Wallis rank sum test
+
+data:  pol[[v]] by factor(pol$Especie)
+Kruskal-Wallis chi-squared = 5.7902, df = 3, p-value = 0.1223
+
+
+	Pairwise comparisons using Wilcoxon rank sum exact test 
+
+data:  pol[[v]] and pol$Especie 
+
+   CA    ES    LC   
+ES 1.000 -     -    
+LC 1.000 1.000 -    
+QS 1.000 1.000 0.091
+
+P value adjustment method: holm 
+
+	Kruskal-Wallis rank sum test
+
+data:  NDVI by Cobertura
+Kruskal-Wallis chi-squared = 52.707, df = 3, p-value = 2.117e-11
+
+
+==== Modelo NDVI ====
+Single term deletions
+
+Model:
+NDVI ~ Cobertura + Especie
+          Df Sum of Sq     RSS     AIC F value    Pr(>F)    
+<none>                 0.44239 -894.14                      
+Cobertura  3   0.23186 0.67425 -834.82 25.8565 1.658e-13 ***
+Especie    3   0.04643 0.48882 -884.67  5.1777  0.001977 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Call:
+lm(formula = NDVI ~ Cobertura + Especie, data = pol)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.12277 -0.03406 -0.00069  0.02944  0.16328 
+
+Coefficients:
+                    Estimate Std. Error t value Pr(>|t|)    
+(Intercept)         0.328144   0.019133  17.151  < 2e-16 ***
+CoberturaABIERTO    0.008820   0.018702   0.472  0.63792    
+CoberturaSEMIDENSO  0.059401   0.010851   5.474 1.84e-07 ***
+CoberturaDENSO      0.112106   0.013659   8.207 1.02e-13 ***
+EspecieES           0.009896   0.026381   0.375  0.70812    
+EspecieLC          -0.055791   0.019764  -2.823  0.00541 ** 
+EspecieQS          -0.036117   0.019559  -1.847  0.06680 .  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.05467 on 148 degrees of freedom
+Multiple R-squared:  0.419,	Adjusted R-squared:  0.3955 
+F-statistic: 17.79 on 6 and 148 DF,  p-value: 1.832e-15
+
+
+==== Modelo NDWI ====
+Single term deletions
+
+Model:
+NDWI ~ Cobertura + Especie
+          Df Sum of Sq     RSS     AIC F value  Pr(>F)  
+<none>                 0.66045 -832.03                  
+Cobertura  3  0.048971 0.70942 -826.94  3.6579 0.01396 *
+Especie    3  0.026785 0.68724 -831.87  2.0007 0.11641  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Call:
+lm(formula = NDWI ~ Cobertura + Especie, data = pol)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-0.160462 -0.045913  0.000079  0.043984  0.171515 
+
+Coefficients:
+                    Estimate Std. Error t value Pr(>|t|)   
+(Intercept)        -0.057700   0.023378  -2.468  0.01472 * 
+CoberturaABIERTO   -0.009776   0.022852  -0.428  0.66942   
+CoberturaSEMIDENSO  0.019183   0.013258   1.447  0.15006   
+CoberturaDENSO      0.050220   0.016690   3.009  0.00308 **
+EspecieES           0.023727   0.032234   0.736  0.46285   
+EspecieLC          -0.002500   0.024148  -0.104  0.91767   
+EspecieQS           0.025982   0.023898   1.087  0.27871   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.0668 on 148 degrees of freedom
+Multiple R-squared:  0.1031,	Adjusted R-squared:  0.06674 
+F-statistic: 2.835 on 6 and 148 DF,  p-value: 0.01214
+
