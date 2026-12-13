@@ -127,11 +127,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Contenido</h2>
    
   <ul>
-  <li><a href="#pregunta" id="toc-pregunta" class="nav-link active" data-scroll-target="#pregunta">Pregunta</a></li>
-  <li><a href="#datos" id="toc-datos" class="nav-link" data-scroll-target="#datos">Datos</a></li>
-  <li><a href="#metodología" id="toc-metodología" class="nav-link" data-scroll-target="#metodología">Metodología</a></li>
-  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados">Resultados</a></li>
-  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones">Conclusiones</a></li>
+  <li><a href="#pregunta" id="toc-pregunta" class="nav-link active" data-scroll-target="#pregunta">🙋🏻 Pregunta</a></li>
+  <li><a href="#datos" id="toc-datos" class="nav-link" data-scroll-target="#datos">📊 Datos</a></li>
+  <li><a href="#metodología" id="toc-metodología" class="nav-link" data-scroll-target="#metodología">🧪 Metodología</a></li>
+  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados">🔢 Resultados</a></li>
+  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones">📝 Conclusiones</a></li>
   </ul>
 </nav>
     </div>
@@ -141,7 +141,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Patrones espaciales de árboles en una ladera de exposición norte de la cuenca Aguas de Ramón</h1>
-<p class="subtitle lead">Taller 2 · AGR-3019 Teledetección Ambiental (Dr.&nbsp;Marcelo D. Miranda)</p>
+<p class="subtitle lead">Taller 2 - AGR-3019 Teledetección Ambiental (Dr.&nbsp;Marcelo D. Miranda)</p>
 </div>
 
 
@@ -170,17 +170,17 @@ ul.task-list li input[type="checkbox"] {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>📄 Informe completo: <a href="informe/taller_2_informe.pdf">taller_2_informe.pdf</a> · Código y datos: <a href="https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_2">repositorio</a></p>
+<p>📄 Informe completo: <a href="informe/taller_2_informe.pdf">taller_2_informe.pdf</a>. Código y datos: <a href="https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_2">repositorio</a>.</p>
 </div>
 </div>
 </div>
 <section id="pregunta" class="level2">
-<h2 class="anchored" data-anchor-id="pregunta">Pregunta</h2>
-<p>¿Cómo se distribuyen los árboles en una ladera de exposición norte de la cuenca Aguas de Ramón (precordillera de Santiago)? ¿El patrón cambia según el vigor (NDVI) de los árboles, y qué papel tiene la topografía?</p>
+<h2 class="anchored" data-anchor-id="pregunta">🙋🏻 Pregunta</h2>
+<p>Cómo se distribuyen los árboles en una ladera de exposición norte de la cuenca Aguas de Ramón (precordillera de Santiago)? El patrón cambia según el vigor (NDVI) de los árboles, y qué papel tiene la topografía?</p>
 <div id="fig-area" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig1_area_estudio.png" class="img-fluid figure-img">
+<img src="figures/fig1_area_estudio.png" class="img-fluid figure-img" width="569">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;1: Ladera estudiada, árboles analizados y NDVI de Sentinel-2 (10 m). Elaborado en QGIS. Elaboración: <a href="https://github.com/runaweay">github.com/runaweay</a>
@@ -189,20 +189,20 @@ Figura&nbsp;1: Ladera estudiada, árboles analizados y NDVI de Sentinel-2 (10 m)
 </div>
 </section>
 <section id="datos" class="level2">
-<h2 class="anchored" data-anchor-id="datos">Datos</h2>
-<p>Datos <strong>reales (no simulados)</strong> entregados en el curso: 413 árboles georreferenciados en la ladera (956-1.128 m s.n.m.), con NDVI de Sentinel-2 y Landsat 8, pendiente y elevación, en WGS 84 / UTM 19S.</p>
+<h2 class="anchored" data-anchor-id="datos">📊 Datos</h2>
+<p>Los datos fueron entregados en el curso, incluyendo 413 árboles georreferenciados en la ladera (956-1.128 m s.n.m.), con NDVI de Sentinel-2 y Landsat 8, pendiente y elevación, en WGS 84/UTM 19S.</p>
 </section>
 <section id="metodología" class="level2">
-<h2 class="anchored" data-anchor-id="metodología">Metodología</h2>
+<h2 class="anchored" data-anchor-id="metodología">🧪 Metodología</h2>
 <ul>
 <li><strong>Grupos:</strong> Grupo 1 = todos los árboles (n = 413); Grupo 2 = tres subgrupos definidos por los percentiles 33 y 66 del NDVI de Sentinel-2 (2a: bajo; 2b: medio; 2c: alto).</li>
-<li><strong>Análisis:</strong> cuadrantes y prueba χ² de aleatoriedad espacial completa (CSR), densidad Kernel, índice de Morisita y funciones K y L de Ripley, incluido un modelo de Poisson inhomogéneo (paquete <code>spatstat</code>).</li>
+<li><strong>Análisis:</strong> cuadrantes y prueba χ<sup>2</sup> de aleatoriedad espacial completa (CSR), densidad Kernel, índice de Morisita y funciones K y L de Ripley, incluido un modelo de Poisson inhomogéneo (paquete <code>spatstat</code>).</li>
 <li><strong>Scripts:</strong> <code>01_patrones_puntos.R</code>, a partir del script del curso <code>curso_k_l_ripley.R</code>.</li>
 </ul>
 </section>
 <section id="resultados" class="level2">
-<h2 class="anchored" data-anchor-id="resultados">Resultados</h2>
-<p>La intensidad media fue de <strong>41,5 árboles/ha</strong>, pero varió entre ~7 y más de 100 árboles/ha, y la hipótesis CSR se rechazó (χ² = 24,8; p = 0,003).</p>
+<h2 class="anchored" data-anchor-id="resultados">🔢 Resultados</h2>
+<p>La intensidad media fue de 41,5 árboles/ha, pero varió entre ~7 y más de 100 árboles/ha, y la hipótesis CSR se rechazó (χ<sup>2</sup> = 24,8; p = 0,003).</p>
 <div id="fig-kernel" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-kernel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -213,33 +213,33 @@ Figura&nbsp;2: Densidad Kernel (σ = 10 m; árboles/ha) del conjunto total y de 
 </figcaption>
 </figure>
 </div>
-<p>La función L mostró <strong>agregación entre 20 y 60 m</strong> y regularidad entre 2 y 6 m. Con el modelo inhomogéneo, que considera la variación de intensidad, la agregación desapareció: se explica sobre todo por la <strong>heterogeneidad del sitio</strong>, no necesariamente por interacción entre árboles.</p>
+<p>La función L mostró agregación entre 20 y 60 m y regularidad entre 2 y 6 m. Con el modelo inhomogéneo, que considera la variación de intensidad, la agregación desapareció, pues se explica sobre todo por la heterogeneidad del sitio, no necesariamente por interacción entre árboles.</p>
 <div id="fig-l" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-l-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/fig5_funcion_l_envolventes.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;3: Función L(r) - r (línea negra) y envolventes de 100 simulaciones (gris): arriba, modelo homogéneo; abajo, inhomogéneo. Elaboración: <a href="https://github.com/runaweay">github.com/runaweay</a>
+Figura&nbsp;3: Función L(r) - r (línea negra) y envolventes de 100 simulaciones (gris) = arriba, modelo homogéneo; abajo, inhomogéneo. Elaboración: <a href="https://github.com/runaweay">github.com/runaweay</a>
 </figcaption>
 </figure>
 </div>
-<p>Los tres subgrupos de NDVI fueron <strong>más agregados</strong> que el total (Morisita hasta 2,5-4,4) y ocuparon sectores distintos de la ladera. Solo el subgrupo de NDVI alto (2c) mantuvo agregación entre 8 y 47 m después de corregir por intensidad.</p>
+<p>Los tres subgrupos de NDVI fueron más agregados que el total (Morisita hasta 2,5-4,4) y ocuparon sectores distintos de la ladera. Solo el subgrupo de NDVI alto (2c) mantuvo agregación entre 8 y 47 m después de corregir por intensidad.</p>
 <div id="fig-morisita" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-morisita-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig4_morisita.png" class="img-fluid figure-img">
+<img src="figures/fig4_morisita.png" class="img-fluid figure-img" width="496">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-morisita-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;4: Índice de Morisita según el diámetro del cuadrante. Elaboración: <a href="https://github.com/runaweay">github.com/runaweay</a>
 </figcaption>
 </figure>
 </div>
-<p>La <strong>pendiente</strong> fue la variable topográfica más relacionada con los patrones: los árboles de NDVI alto ocuparon los sectores más suaves (mediana 32%) y los de NDVI bajo, los más abruptos (mediana 50%). La elevación tuvo un efecto débil.</p>
+<p>La pendiente fue la variable topográfica más relacionada con los patrones, dado que los árboles de NDVI alto ocuparon los sectores más suaves (mediana 32%) y los de NDVI bajo, los más abruptos (mediana 50%). La elevación tuvo un efecto débil.</p>
 <div id="fig-pendiente" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pendiente-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig8_pendiente_subgrupos.png" class="img-fluid figure-img">
+<img src="figures/fig8_pendiente_subgrupos.png" class="img-fluid figure-img" width="539">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pendiente-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;5: Árboles según (a) la pendiente y (b) el subgrupo de NDVI. Elaborado en QGIS. Elaboración: <a href="https://github.com/runaweay">github.com/runaweay</a>
@@ -248,11 +248,11 @@ Figura&nbsp;5: Árboles según (a) la pendiente y (b) el subgrupo de NDVI. Elabo
 </div>
 </section>
 <section id="conclusiones" class="level2">
-<h2 class="anchored" data-anchor-id="conclusiones">Conclusiones</h2>
+<h2 class="anchored" data-anchor-id="conclusiones">📝 Conclusiones</h2>
 <ul>
-<li>Los árboles están <strong>agregados</strong>, pero esa agregación responde sobre todo a la <strong>heterogeneidad del terreno</strong> (ver discusión y referencias en el informe).</li>
-<li>La agregación, por sí sola, <strong>no es evidencia de interacción ecológica</strong> entre individuos.</li>
-<li>El vigor de los árboles se ordena con la <strong>pendiente</strong>: más NDVI en los sectores suaves y menos en los abruptos.</li>
+<li>Los árboles están agregados, pero esa agregación responde sobre todo a la heterogeneidad del terreno (ver discusión y referencias en el informe).</li>
+<li>La agregación, por sí sola, no es evidencia de interacción ecológica entre individuos.</li>
+<li>El vigor de los árboles se ordena con la pendiente, con más NDVI en los sectores suaves y menos en los abruptos.</li>
 </ul>
 
 
