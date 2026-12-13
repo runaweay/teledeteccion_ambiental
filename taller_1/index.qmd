@@ -7,10 +7,10 @@ author:
 ---
 
 ::: {.callout-note appearance="minimal"}
-📄 Informe completo (en portugués): [taller_1_informe.pdf](informe/taller_1_informe.pdf) · Código y datos: [repositorio](https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_1)
+📄 Informe completo (en portugués): [taller_1_informe.pdf](informe/taller_1_informe.pdf). Código y datos: [repositorio](https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_1).
 :::
 
-## Pregunta
+## 🙋🏻 Pregunta
 
 Las reflectancias de Sentinel-2 MSI y Landsat 8 OLI son comparables en la cuenca Aguas de Ramón (precordillera de Santiago), tanto en la cuenca completa como en los polígonos dominados por quillay (*Quillaja saponaria*, QS) y peumo (*Cryptocarya alba*, CA)? Cómo responden el NDVI y el NDWI de las especies arbóreas?
 
