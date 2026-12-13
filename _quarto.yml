@@ -13,18 +13,18 @@ project:
     - taller_3/informe/taller_3_informe.docx
 
 website:
-  title: "Teledetección Ambiental · AGR-3019"
+  title: "Teledetección Ambiental - AGR-3019"
   repo-url: https://github.com/runaweay/teledeteccion_ambiental
   navbar:
     left:
       - href: index.qmd
         text: Inicio
       - href: taller_1/index.qmd
-        text: "Taller 1 · Sensores"
+        text: "Taller 1 - Sensores"
       - href: taller_2/index.qmd
-        text: "Taller 2 · Patrones de puntos"
+        text: "Taller 2 - Patrones de puntos"
       - href: taller_3/index.qmd
-        text: "Taller 3 · Variogramas"
+        text: "Taller 3 - Variogramas"
   page-footer:
     center: "Mariana dos Santos Moreno · [github.com/runaweay](https://github.com/runaweay)"
 
