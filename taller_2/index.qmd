@@ -14,7 +14,7 @@ author:
 
 Cómo se distribuyen los árboles en una ladera de exposición norte de la cuenca Aguas de Ramón (precordillera de Santiago)? El patrón cambia según el vigor (NDVI) de los árboles, y qué papel tiene la topografía?
 
-![Ladera estudiada, árboles analizados y NDVI de Sentinel-2 (10 m). Elaborado en QGIS. Elaboración: [github.com/runaweay](https://github.com/runaweay)](figures/fig1_area_estudio.png){#fig-area width="569"}
+![Ladera estudiada, árboles analizados y NDVI de Sentinel-2 (10 m). Elaborado en QGIS. Elaboración: [github.com/runaweay](https://github.com/runaweay)](figures/fig1_area_estudio.png){#fig-area width="627"}
 
 ## 📊 Datos
 
@@ -42,7 +42,7 @@ Los tres subgrupos de NDVI fueron más agregados que el total (Morisita hasta 2,
 
 La pendiente fue la variable topográfica más relacionada con los patrones, dado que los árboles de NDVI alto ocuparon los sectores más suaves (mediana 32%) y los de NDVI bajo, los más abruptos (mediana 50%). La elevación tuvo un efecto débil.
 
-![Árboles según (a) la pendiente y (b) el subgrupo de NDVI. Elaborado en QGIS. Elaboración: [github.com/runaweay](https://github.com/runaweay)](figures/fig8_pendiente_subgrupos.png){#fig-pendiente width="539"}
+![Árboles según (a) la pendiente y (b) el subgrupo de NDVI. Elaborado en QGIS. Elaboración: [github.com/runaweay](https://github.com/runaweay)](figures/fig8_pendiente_subgrupos.png){#fig-pendiente width="589"}
 
 ## 📝 Conclusiones
 
