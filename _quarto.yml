@@ -7,6 +7,7 @@ project:
     - taller_2/index.qmd
     - taller_3/index.qmd
   resources:
+    - .nojekyll
     - taller_1/informe/taller_1_informe.pdf
     - taller_2/informe/taller_2_informe.pdf
     - taller_3/informe/taller_3_informe.docx
