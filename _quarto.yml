@@ -40,3 +40,6 @@ execute:
   echo: false
   warning: false
   message: false
+
+crossref:
+  title-delim: "."
