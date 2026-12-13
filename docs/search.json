@@ -46,6 +46,97 @@
     "href": "taller_3/index.html#referencias",
     "title": "Cambios de escala en la relación NDVI–elevación en el Parque Nacional La Campana, Chile central",
     "section": "Referencias",
-    "text": "Referencias\n\n\nArmesto, J. J., y J. A. Martínez. 1978. «Relations between vegetation structure and slope aspect in the Mediterranean region of Chile». Journal of Ecology 66 (3): 881-89. https://doi.org/10.2307/2259301.\n\n\nBadano, E. I., L. A. Cavieres, M. A. Molina-Montenegro, y C. L. Quiroz. 2005. «Slope aspect influences plant association patterns in the Mediterranean matorral of central Chile». Journal of Arid Environments 62 (1): 93-108.\n\n\nGarreaud, R. D., J. P. Boisier, R. Rondanelli, A. Montecinos, H. H. Sepúlveda, y D. Veloso-Aguila. 2020. «The Central Chile Mega Drought (2010–2018): a climate dynamics perspective». International Journal of Climatology 40: 421-39.\n\n\nGarrido-Leiva, J., L. Durán-Garate, y W. Pérez-Martínez. 2026. «Topographic modulation of vegetation vigor and moisture condition in Mediterranean ravine ecosystems of central Chile». Forests 17 (2): 201. https://doi.org/10.3390/f17020201.\n\n\nMiranda, A., A. Lara, A. Altamirano, C. Di Bella, M. E. González, y J. J. Camarero. 2020. «Forest browning trends in response to drought in a highly threatened Mediterranean landscape of South America». Ecological Indicators 115: 106401. https://doi.org/10.1016/j.ecolind.2020.106401.\n\n\nMyers, N., R. A. Mittermeier, C. G. Mittermeier, G. A. B. da Fonseca, y J. Kent. 2000. «Biodiversity hotspots for conservation priorities». Nature 403: 853-58.\n\n\nOsorio, F., R. Vallejos, y F. Cuevas. 2016. SpatialPack: computing the association between two spatial processes.\n\n\nPebesma, E. J. 2004. «Multivariable geostatistics in S: the gstat package». Computers & Geosciences 30: 683-91.\n\n\nQGIS Development Team. 2025. QGIS Geographic Information System. QGIS Association. https://qgis.org.\n\n\nQuintanilla, V. 1996. «Alteraciones por el fuego en la cordillera de la Costa de Chile mediterráneo. Antecedentes en un parque nacional». Pirineos 147–148: 97-113.\n\n\nR Core Team. 2026. R: A language and environment for statistical computing. R Foundation for Statistical Computing. https://www.R-project.org/.\n\n\nRukhin, A. L., y R. Vallejos. 2008. «Codispersion coefficients for spatial and temporal series». Statistics & Probability Letters 78 (11): 1290-300."
+    "text": "Referencias\n\n\nArmesto, J. J., y J. A. Martínez. 1978. «Relations between vegetation structure and slope aspect in the Mediterranean region of Chile». Journal of Ecology 66 (3): 881-89. https://doi.org/10.2307/2259301.\n\n\nBadano, E. I., L. A. Cavieres, M. A. Molina-Montenegro, y C. L. Quiroz. 2005. «Slope aspect influences plant association patterns in the Mediterranean matorral of central Chile». Journal of Arid Environments 62 (1): 93-108. https://doi.org/10.1016/j.jaridenv.2004.10.012.\n\n\nGarreaud, R. D., J. P. Boisier, R. Rondanelli, A. Montecinos, H. H. Sepúlveda, y D. Veloso-Aguila. 2020. «The Central Chile Mega Drought (2010–2018): a climate dynamics perspective». International Journal of Climatology 40: 421-39. https://doi.org/10.1002/joc.6219.\n\n\nGarrido-Leiva, J., L. Durán-Garate, y W. Pérez-Martínez. 2026. «Topographic modulation of vegetation vigor and moisture condition in Mediterranean ravine ecosystems of central Chile». Forests 17 (2): 201. https://doi.org/10.3390/f17020201.\n\n\nMiranda, A., A. Lara, A. Altamirano, C. Di Bella, M. E. González, y J. J. Camarero. 2020. «Forest browning trends in response to drought in a highly threatened Mediterranean landscape of South America». Ecological Indicators 115: 106401. https://doi.org/10.1016/j.ecolind.2020.106401.\n\n\nMyers, N., R. A. Mittermeier, C. G. Mittermeier, G. A. B. da Fonseca, y J. Kent. 2000. «Biodiversity hotspots for conservation priorities». Nature 403: 853-58. https://doi.org/10.1038/35002501.\n\n\nOsorio, F., R. Vallejos, y F. Cuevas. 2016. SpatialPack: computing the association between two spatial processes. https://doi.org/10.48550/arXiv.1611.05289.\n\n\nPebesma, E. J. 2004. «Multivariable geostatistics in S: the gstat package». Computers & Geosciences 30: 683-91. https://doi.org/10.1016/j.cageo.2004.03.012.\n\n\nQGIS Development Team. 2025. QGIS Geographic Information System. QGIS Association. https://qgis.org.\n\n\nQuintanilla, V. 1996. «Alteraciones por el fuego en la cordillera de la Costa de Chile mediterráneo. Antecedentes en un parque nacional». Pirineos 147–148: 97-113. https://doi.org/10.3989/pirineos.1996.v147-148.139.\n\n\nR Core Team. 2026. R: A language and environment for statistical computing. R Foundation for Statistical Computing. https://www.R-project.org/.\n\n\nRukhin, A. L., y R. Vallejos. 2008. «Codispersion coefficients for spatial and temporal series». Statistics & Probability Letters 78 (11): 1290-300. https://doi.org/10.1016/j.spl.2007.11.017."
+  },
+  {
+    "objectID": "taller_1/index.html",
+    "href": "taller_1/index.html",
+    "title": "Comparabilidad entre Sentinel-2 y Landsat 8 y respuesta espectral de la vegetación esclerófila en la cuenca Aguas de Ramón",
+    "section": "",
+    "text": "📄 Informe completo (en portugués): taller_1_informe.pdf · Código y datos: repositorio"
+  },
+  {
+    "objectID": "taller_1/index.html#pregunta",
+    "href": "taller_1/index.html#pregunta",
+    "title": "Comparabilidad entre Sentinel-2 y Landsat 8 y respuesta espectral de la vegetación esclerófila en la cuenca Aguas de Ramón",
+    "section": "Pregunta",
+    "text": "Pregunta\n¿Las reflectancias de Sentinel-2 MSI y Landsat 8 OLI son comparables en la cuenca Aguas de Ramón (precordillera de Santiago), tanto en la cuenca completa como en los polígonos dominados por quillay (Quillaja saponaria, QS) y peumo (Cryptocarya alba, CA)? ¿Cómo responden el NDVI y el NDWI de las especies arbóreas?\n\n\n\n\n\n\nFigura 1: Composición RGB de Sentinel-2 (B4-B3-B2), verano de 2020. Elaboración: github.com/runaweay"
+  },
+  {
+    "objectID": "taller_1/index.html#datos",
+    "href": "taller_1/index.html#datos",
+    "title": "Comparabilidad entre Sentinel-2 y Landsat 8 y respuesta espectral de la vegetación esclerófila en la cuenca Aguas de Ramón",
+    "section": "Datos",
+    "text": "Datos\nDatos reales (no simulados) entregados en el curso: una imagen Sentinel-2 (12 bandas a 10 m) y una Landsat 8 (B1-B7 a 30 m) del verano de 2020, en WGS 84 / UTM 19S, más el límite de la cuenca, la red de drenaje y los polígonos de vegetación del Catastro de Recursos Vegetacionales de CONAF (especie dominante de cada polígono)."
+  },
+  {
+    "objectID": "taller_1/index.html#metodología",
+    "href": "taller_1/index.html#metodología",
+    "title": "Comparabilidad entre Sentinel-2 y Landsat 8 y respuesta espectral de la vegetación esclerófila en la cuenca Aguas de Ramón",
+    "section": "Metodología",
+    "text": "Metodología\n\nPreguntas 1 y 2: seis bandas equivalentes (azul, verde, rojo, NIR, SWIR1 y SWIR2) comparadas píxel a píxel, tras remuestrear Sentinel-2 a la grilla de 30 m de Landsat 8 (promedio). Métricas: correlación (r), pendiente, sesgo y RMSE; estadístico D de Kolmogorov-Smirnov; y agregación a 90 y 150 m para separar desalineación geométrica de diferencias radiométricas.\nPregunta 3: NDVI y NDWI (Gao) con Sentinel-2, usando el polígono como unidad muestral para evitar pseudorreplicación. Kruskal-Wallis entre especies y modelo lineal índice ~ cobertura + especie.\nScripts: 01_estadistica_sentinel2.R y 02_estadistica_landsat8.R (estadística descriptiva, a partir del script base del curso) y 03_comparacion_sensores.R (comparaciones y pruebas)."
+  },
+  {
+    "objectID": "taller_1/index.html#resultados",
+    "href": "taller_1/index.html#resultados",
+    "title": "Comparabilidad entre Sentinel-2 y Landsat 8 y respuesta espectral de la vegetación esclerófila en la cuenca Aguas de Ramón",
+    "section": "Resultados",
+    "text": "Resultados\n\n1. Escala de cuenca\nLa concordancia entre sensores fue baja (r = 0,10-0,52). Landsat 8 mostró un sesgo negativo sistemático en todas las bandas (-0,023 a -0,034 de reflectancia) y errores relativos de 34-70%. Agregar los píxeles no mejoró la correlación ni redujo el sesgo: las diferencias son sobre todo radiométricas.\n\n\n\n\n\n\nFigura 2: Sentinel-2 (remuestreado a 30 m) frente a Landsat 8 por banda en la cuenca. Línea discontinua: 1:1; línea roja: regresión. Elaboración: github.com/runaweay\n\n\n\nEl SWIR fue la región más comparable: a 150 m su pendiente se acercó a 1 (0,96), con un desplazamiento constante. El NIR fue el menos comparable (r = 0,02 a 150 m), porque en Landsat 8 está dominado por el sombreado topográfico.\n\n\n\n\n\n\nFigura 3: Banda NIR con la misma escala: Sentinel-2 B8 remuestreada a 30 m y Landsat 8 B5. Elaboración: github.com/runaweay\n\n\n\n\n\n2. Polígonos de quillay y peumo\nLa concordancia siguió baja (r = 0,15-0,47), pero el patrón cambió: el SWIR, la región más concordante en la cuenca, perdió desempeño (r ≈ 0,37-0,41) y, en el peumo, el sesgo casi se duplicó. La comparabilidad entre sensores depende de la escala.\n\n\n\n\n\n\nFigura 4: Sentinel-2 frente a Landsat 8 en los polígonos de peumo (CA) y quillay (QS). Elaboración: github.com/runaweay\n\n\n\n\n\n3. NDVI y NDWI por especie\nEl NDVI difirió entre especies (Kruskal-Wallis, H = 17,2; p &lt; 0,001), pero la cobertura del dosel explicó más variación (η² parcial = 0,34) que la especie (η² parcial = 0,09). Con igual cobertura, el peumo superó al litre. El NDWI no difirió entre especies.\n\n\n\n\n\n\nFigura 5: NDVI y NDWI (Sentinel-2) por especie dominante; cada observación es la media de un polígono. LC: litre; QS: quillay; CA: peumo; ES: espino. Elaboración: github.com/runaweay"
+  },
+  {
+    "objectID": "taller_1/index.html#conclusiones",
+    "href": "taller_1/index.html#conclusiones",
+    "title": "Comparabilidad entre Sentinel-2 y Landsat 8 y respuesta espectral de la vegetación esclerófila en la cuenca Aguas de Ramón",
+    "section": "Conclusiones",
+    "text": "Conclusiones\n\nSentinel-2 y Landsat 8 no son directamente comparables en esta cuenca: hay un sesgo radiométrico sistemático, y el NIR está afectado por la iluminación topográfica.\nCombinar ambos sensores en terreno montañoso requiere armonización radiométrica y corrección topográfica.\nEn verano, la señal espectral de la vegetación esclerófila depende principalmente de la estructura del dosel, más que de la especie."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Teledetección Ambiental",
+    "section": "",
+    "text": "Portafolio de los talleres del curso AGR-3019 Teledetección Ambiental, dictado por el Dr. Marcelo D. Miranda. Cada taller analiza, con imágenes satelitales y datos geoespaciales de Chile central, un aspecto distinto de la estructura espacial de la vegetación mediterránea.\n\n\n\nTaller\nPregunta\nÁrea\nMétodos\n\n\n\n\n1 · Sensores\n¿Son comparables Sentinel-2 y Landsat 8, y cómo responden el NDVI y el NDWI de las especies esclerófilas?\nCuenca Aguas de Ramón\nComparación pixel a pixel, Kolmogorov-Smirnov, Kruskal-Wallis, modelo lineal\n\n\n2 · Patrones de puntos\n¿Cómo se distribuyen los árboles en una ladera y qué papel tienen el NDVI y la topografía?\nLadera norte, Aguas de Ramón\nCuadrantes, Kernel, Morisita, funciones K y L de Ripley\n\n\n3 · Variogramas\n¿A qué distancias se organiza la elevación y cómo se asocia con el NDVI?\nPN La Campana\nVariogramas, modelos teóricos, codispersión\n\n\n\nCada página resume la pregunta, los datos, los métodos y los principales resultados, con enlace al informe completo. El código y los datos están en el repositorio."
+  },
+  {
+    "objectID": "taller_2/index.html",
+    "href": "taller_2/index.html",
+    "title": "Patrones espaciales de árboles en una ladera de exposición norte de la cuenca Aguas de Ramón",
+    "section": "",
+    "text": "📄 Informe completo: taller_2_informe.pdf · Código y datos: repositorio"
+  },
+  {
+    "objectID": "taller_2/index.html#pregunta",
+    "href": "taller_2/index.html#pregunta",
+    "title": "Patrones espaciales de árboles en una ladera de exposición norte de la cuenca Aguas de Ramón",
+    "section": "Pregunta",
+    "text": "Pregunta\n¿Cómo se distribuyen los árboles en una ladera de exposición norte de la cuenca Aguas de Ramón (precordillera de Santiago)? ¿El patrón cambia según el vigor (NDVI) de los árboles, y qué papel tiene la topografía?\n\n\n\n\n\n\nFigura 1: Ladera estudiada, árboles analizados y NDVI de Sentinel-2 (10 m). Elaborado en QGIS. Elaboración: github.com/runaweay"
+  },
+  {
+    "objectID": "taller_2/index.html#datos",
+    "href": "taller_2/index.html#datos",
+    "title": "Patrones espaciales de árboles en una ladera de exposición norte de la cuenca Aguas de Ramón",
+    "section": "Datos",
+    "text": "Datos\nDatos reales (no simulados) entregados en el curso: 413 árboles georreferenciados en la ladera (956-1.128 m s.n.m.), con NDVI de Sentinel-2 y Landsat 8, pendiente y elevación, en WGS 84 / UTM 19S."
+  },
+  {
+    "objectID": "taller_2/index.html#metodología",
+    "href": "taller_2/index.html#metodología",
+    "title": "Patrones espaciales de árboles en una ladera de exposición norte de la cuenca Aguas de Ramón",
+    "section": "Metodología",
+    "text": "Metodología\n\nGrupos: Grupo 1 = todos los árboles (n = 413); Grupo 2 = tres subgrupos definidos por los percentiles 33 y 66 del NDVI de Sentinel-2 (2a: bajo; 2b: medio; 2c: alto).\nAnálisis: cuadrantes y prueba χ² de aleatoriedad espacial completa (CSR), densidad Kernel, índice de Morisita y funciones K y L de Ripley, incluido un modelo de Poisson inhomogéneo (paquete spatstat).\nScripts: 01_patrones_puntos.R, a partir del script del curso curso_k_l_ripley.R."
+  },
+  {
+    "objectID": "taller_2/index.html#resultados",
+    "href": "taller_2/index.html#resultados",
+    "title": "Patrones espaciales de árboles en una ladera de exposición norte de la cuenca Aguas de Ramón",
+    "section": "Resultados",
+    "text": "Resultados\nLa intensidad media fue de 41,5 árboles/ha, pero varió entre ~7 y más de 100 árboles/ha, y la hipótesis CSR se rechazó (χ² = 24,8; p = 0,003).\n\n\n\n\n\n\nFigura 2: Densidad Kernel (σ = 10 m; árboles/ha) del conjunto total y de cada subgrupo de NDVI. Elaboración: github.com/runaweay\n\n\n\nLa función L mostró agregación entre 20 y 60 m y regularidad entre 2 y 6 m. Con el modelo inhomogéneo, que considera la variación de intensidad, la agregación desapareció: se explica sobre todo por la heterogeneidad del sitio, no necesariamente por interacción entre árboles.\n\n\n\n\n\n\nFigura 3: Función L(r) - r (línea negra) y envolventes de 100 simulaciones (gris): arriba, modelo homogéneo; abajo, inhomogéneo. Elaboración: github.com/runaweay\n\n\n\nLos tres subgrupos de NDVI fueron más agregados que el total (Morisita hasta 2,5-4,4) y ocuparon sectores distintos de la ladera. Solo el subgrupo de NDVI alto (2c) mantuvo agregación entre 8 y 47 m después de corregir por intensidad.\n\n\n\n\n\n\nFigura 4: Índice de Morisita según el diámetro del cuadrante. Elaboración: github.com/runaweay\n\n\n\nLa pendiente fue la variable topográfica más relacionada con los patrones: los árboles de NDVI alto ocuparon los sectores más suaves (mediana 32%) y los de NDVI bajo, los más abruptos (mediana 50%). La elevación tuvo un efecto débil.\n\n\n\n\n\n\nFigura 5: Árboles según (a) la pendiente y (b) el subgrupo de NDVI. Elaborado en QGIS. Elaboración: github.com/runaweay"
+  },
+  {
+    "objectID": "taller_2/index.html#conclusiones",
+    "href": "taller_2/index.html#conclusiones",
+    "title": "Patrones espaciales de árboles en una ladera de exposición norte de la cuenca Aguas de Ramón",
+    "section": "Conclusiones",
+    "text": "Conclusiones\n\nLos árboles están agregados, pero esa agregación responde sobre todo a la heterogeneidad del terreno (ver discusión y referencias en el informe).\nLa agregación, por sí sola, no es evidencia de interacción ecológica entre individuos.\nEl vigor de los árboles se ordena con la pendiente: más NDVI en los sectores suaves y menos en los abruptos."
   }
 ]
