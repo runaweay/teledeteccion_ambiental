@@ -1,0 +1,18 @@
+---
+title: "Teledetección Ambiental"
+subtitle: "AGR-3019 · Pontificia Universidad Católica de Chile · 2.º semestre 2026"
+author:
+  - name: Mariana dos Santos Moreno
+    url: https://github.com/runaweay
+    affiliation: Doctorado en Ciencias de la Agricultura y la Naturaleza, PUC Chile
+---
+
+Portafolio de los talleres del curso **AGR-3019 Teledetección Ambiental**, dictado por el **Dr. Marcelo D. Miranda**. Cada taller analiza, con imágenes satelitales y datos geoespaciales de Chile central, un aspecto distinto de la estructura espacial de la vegetación mediterránea.
+
+| Taller | Pregunta | Área | Métodos |
+|---|---|---|---|
+| [**1 · Sensores**](taller_1/index.qmd) | ¿Son comparables Sentinel-2 y Landsat 8, y cómo responden el NDVI y el NDWI de las especies esclerófilas? | Cuenca Aguas de Ramón | Comparación pixel a pixel, Kolmogorov-Smirnov, Kruskal-Wallis, modelo lineal |
+| [**2 · Patrones de puntos**](taller_2/index.qmd) | ¿Cómo se distribuyen los árboles en una ladera y qué papel tienen el NDVI y la topografía? | Ladera norte, Aguas de Ramón | Cuadrantes, Kernel, Morisita, funciones K y L de Ripley |
+| [**3 · Variogramas**](taller_3/index.qmd) | ¿A qué distancias se organiza la elevación y cómo se asocia con el NDVI? | PN La Campana | Variogramas, modelos teóricos, codispersión |
+
+Cada página resume la pregunta, los datos, los métodos y los principales resultados, con enlace al informe completo. El código y los datos están en el [repositorio](https://github.com/runaweay/teledeteccion_ambiental).
