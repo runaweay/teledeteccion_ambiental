@@ -105,8 +105,16 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contenido</h2>
+   
+  <ul>
+  <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto">🌄 Contexto</a></li>
+  <li><a href="#talleres" id="toc-talleres" class="nav-link" data-scroll-target="#talleres">📂 Talleres</a></li>
+  <li><a href="#código" id="toc-código" class="nav-link" data-scroll-target="#código">💻 Código</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -114,7 +122,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Teledetección Ambiental</h1>
-<p class="subtitle lead">AGR-3019 - Pontificia Universidad Católica de Chile, 2.º semestre 2026</p>
+<p class="subtitle lead">Talleres del curso AGR-3019 Teledetección Ambiental, Pontificia Universidad Católica de Chile, 2.º semestre 2026</p>
 </div>
 
 
@@ -150,7 +158,9 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Portafolio de los talleres del curso AGR-3019 Teledetección Ambiental, dictado por el Dr.&nbsp;Marcelo D. Miranda. Cada taller analiza, con imágenes satelitales y datos geoespaciales de Chile central, un aspecto distinto de la estructura espacial de la vegetación mediterránea.</p>
+<section id="contexto" class="level2">
+<h2 class="anchored" data-anchor-id="contexto">🌄 Contexto</h2>
+<p>Este sitio reúne los talleres del curso AGR-3019 Teledetección Ambiental. Cada taller analiza, con imágenes satelitales y datos geoespaciales de Chile central, un aspecto distinto de la estructura espacial de la vegetación mediterránea, desde la comparación entre sensores hasta la organización del paisaje a distintas escalas.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -161,9 +171,12 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Los datos y los enunciados fueron entregados por el Dr.&nbsp;Marcelo D. Miranda en el curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.</p>
+<p>Los datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.</p>
 </div>
 </div>
+</section>
+<section id="talleres" class="level2">
+<h2 class="anchored" data-anchor-id="talleres">📂 Talleres</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -176,27 +189,32 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><a href="./taller_1/index.html">1. Sensores</a></td>
-<td>¿Son comparables Sentinel-2 y Landsat 8, y cómo responden el NDVI y el NDWI de las especies esclerófilas?</td>
+<td>Son comparables Sentinel-2 y Landsat 8, y cómo responden el NDVI y el NDWI de las especies esclerófilas?</td>
 <td>Cuenca Aguas de Ramón</td>
-<td>Comparación pixel a pixel, Kolmogorov-Smirnov, Kruskal-Wallis, modelo lineal</td>
+<td>Comparación píxel a píxel, Kolmogorov-Smirnov, Kruskal-Wallis, modelo lineal</td>
 </tr>
 <tr class="even">
 <td><a href="./taller_2/index.html">2. Patrones de puntos</a></td>
-<td>¿Cómo se distribuyen los árboles en una ladera y qué papel tienen el NDVI y la topografía?</td>
+<td>Cómo se distribuyen los árboles en una ladera y qué papel tienen el NDVI y la topografía?</td>
 <td>Ladera norte, Aguas de Ramón</td>
 <td>Cuadrantes, Kernel, Morisita, funciones K y L de Ripley</td>
 </tr>
 <tr class="odd">
 <td><a href="./taller_3/index.html">3. Variogramas</a></td>
-<td>¿A qué distancias se organiza la elevación y cómo se asocia con el NDVI?</td>
+<td>A qué distancias se organiza la elevación y cómo se asocia con el NDVI?</td>
 <td>PN La Campana</td>
 <td>Variogramas, modelos teóricos, codispersión</td>
 </tr>
 </tbody>
 </table>
-<p>Cada página resume la pregunta, los datos, los métodos y los principales resultados, con enlace al informe completo. El código está en el <a href="https://github.com/runaweay/teledeteccion_ambiental">repositorio</a>.</p>
+<p>Cada página presenta el contexto, la pregunta, la metodología, los resultados, las conclusiones y las referencias del taller.</p>
+</section>
+<section id="código" class="level2">
+<h2 class="anchored" data-anchor-id="código">💻 Código</h2>
+<p>El código, las tablas de resultados y las figuras están en el <a href="https://github.com/runaweay/teledeteccion_ambiental">repositorio</a>, y el README explica cómo reproducir los análisis.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
