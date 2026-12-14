@@ -1,6 +1,6 @@
 ---
 title: "Cambios de escala en la relación NDVI-elevación en el Parque Nacional La Campana, Chile central"
-subtitle: "Taller 3 - AGR-3019 Teledetección Ambiental (Dr. Marcelo D. Miranda)"
+subtitle: "Taller 3 del curso AGR-3019 Teledetección Ambiental, impartido por el Dr. Marcelo D. Miranda"
 author:
   - name: Mariana dos Santos Moreno
     url: https://github.com/runaweay
@@ -21,9 +21,17 @@ t1 <- tab("tabla1_descriptiva.csv"); t2 <- tab("tabla2_modelos.csv"); t3 <- tab(
 val <- tab("validacion.csv"); nf <- tab("tabla_ndvi_fino.csv")
 ```
 
-::: {.callout-note appearance="minimal"}
-📄 Informe completo entregado: [taller_3_informe.docx](informe/taller_3_informe.docx). Código: [repositorio](https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_3).
-:::
+## 🌄 Contexto
+
+Chile central es uno de los *hotspots* de biodiversidad del planeta [@myers2000]. Con veranos secos y prolongados, el agua es el principal factor limitante y la topografía la redistribuye, dado que las laderas de exposición sur son más húmedas y sostienen bosque esclerófilo, mientras que las de exposición norte son xéricas y presentan matorral [@armesto1978; @badano2005]. La posición topográfica modula además el vigor (NDVI) y la condición hídrica de la vegetación en quebradas de Chile central [@garridoleiva2026], y la megasequía iniciada en 2010 [@garreaud2020] redujo el NDVI de los bosques esclerófilos de la región [@miranda2020].
+
+El Parque Nacional La Campana (comunas de Olmué e Hijuelas, Región de Valparaíso) abarca un gradiente altitudinal de \~380 a más de 2.100 m s.n.m. en pocos kilómetros, con mosaicos de bosque esclerófilo, palmar de *Jubaea chilensis* y matorral [@quintanilla1996].
+
+```{=html}
+<!-- Foto del parque: guardar en figures/fotos/ y descomentar
+![Parque Nacional La Campana. Foto: \@runaweay.](figures/fotos/la_campana.jpg){width=80%}
+-->
+```
 
 ::: {.callout-warning}
 ## Datos del curso
@@ -31,17 +39,11 @@ val <- tab("validacion.csv"); nf <- tab("tabla_ndvi_fino.csv")
 Los datos fueron entregados por el Dr. Marcelo D. Miranda en el curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
 :::
 
-## 🌄 Contexto
+::: {.callout-note}
+## 🙋🏻 Pregunta
 
-Chile central es uno de los *hotspots* de biodiversidad del planeta [@myers2000]. Con veranos secos y prolongados, el agua es el principal factor limitante y la topografía la redistribuye, dado que las laderas de exposición sur son más húmedas y sostienen bosque esclerófilo, mientras que las de exposición norte son xéricas y presentan matorral [@armesto1978; @badano2005]. La posición topográfica modula además el vigor (NDVI) y la condición hídrica de la vegetación en quebradas de Chile central [@garridoleiva2026], y la megasequía iniciada en 2010 [@garreaud2020] redujo el NDVI de los bosques esclerófilos de la región [@miranda2020].
-
-El Parque Nacional La Campana (comunas de Olmué e Hijuelas, Región de Valparaíso) abarca un gradiente altitudinal de \~380 a más de 2.100 m s.n.m. en pocos kilómetros, con mosaicos de bosque esclerófilo, palmar de *Jubaea chilensis* y matorral [@quintanilla1996]. Este trabajo pregunta a qué distancias se organiza la elevación y cuánto de esa organización se transmite al vigor de la vegetación, comparando todo el paisaje con dos clases de NDVI que no se traslapan: la clase 2 (vigor bajo) y la clase 5 (vigor alto).
-
-```{=html}
-<!-- Foto del parque: guardar en figures/fotos/ y descomentar
-![Parque Nacional La Campana. Foto: \@runaweay.](figures/fotos/la_campana.jpg){width=80%}
--->
-```
+A qué distancias se organiza la elevación en el PN La Campana, y cuánto de esa organización se transmite al vigor de la vegetación? Se compara todo el paisaje con dos clases de NDVI que no se traslapan, la clase 2 (vigor bajo) y la clase 5 (vigor alto).
+:::
 
 ::: {.column-margin}
 **Glosario**
@@ -54,17 +56,9 @@ El Parque Nacional La Campana (comunas de Olmué e Hijuelas, Región de Valpara�
 - **Efecto agujero** - el variograma sube y vuelve a bajar.
 :::
 
-## 📊 Datos
+## 🧪 Metodología
 
-Los datos son observaciones reales entregadas en el curso, incluyendo 1.000 puntos aleatorios con NDVI (ráster de 30 m), clases de NDVI (1 a 5) y elevación, en WGS 84/UTM 19S. Antes del análisis, `scripts/01_validacion.R` revisa ocho reglas y separa los datos crudos (`data/raw/`, que no se modifican) de los procesados (`data/processed/`):
-
-```{r}
-#| label: tbl-validacion
-#| tbl-cap: "Validación de los datos crudos."
-kable(val, col.names = c("Regla", "Cumple?", "Casos"))
-```
-
-Se eliminaron `r val$detalle[nrow(val)]` puntos sin NDVI; quedan **`r t1$n[1]`** puntos (clase 2 = `r t1$n[3]`; clase 5 = `r t1$n[5]`).
+**Área de estudio** - el Parque Nacional La Campana, en la cordillera de la Costa de la Región de Valparaíso (@fig-mapa).
 
 ```{r}
 #| label: fig-mapa
@@ -72,19 +66,33 @@ Se eliminaron `r val$detalle[nrow(val)]` puntos sin NDVI; quedan **`r t1$n[1]`**
 include_graphics("figures/fig1_mapa_qgis.png")
 ```
 
-## 🧪 Metodología
+**Datos** - observaciones reales entregadas en el curso, con 1.000 puntos aleatorios con NDVI (ráster de 30 m), clases de NDVI (1 a 5) y elevación, en WGS 84/UTM 19S.
 
-- **Exploración** - estadística descriptiva; como la elevación no es normal (Shapiro-Wilk, p \< 0,01), las clases se compararon con la prueba de Mann–Whitney.
-- **Variogramas de la elevación** - extensión de 8.500 m (≈ 2/3 de la distancia máxima entre puntos) y grano de 850 m, en forma omnidireccional y en cuatro direcciones (0°, 45°, 90° y 135°; tolerancia ± 22,5°).
-- **Modelos** - esférico, exponencial y gaussiano, ajustados primero a mano y luego con `fit.variogram` [gstat; @pebesma2004]; se eligió el de menor RMSE.
-- **Asociación NDVI-elevación** - variogramas cruzados y coeficiente de codispersión, ρ(h) = γ~NDVI,elev~ / √(γ~NDVI~×γ~elev~) [@rukhin2008; @osorio2016].
-- **Herramientas** - R [@rcore2026], a partir del script del curso, y QGIS para la cartografía [@qgis2025].
+**Control de calidad** - antes del análisis, `scripts/01_validacion.R` revisa los datos según las reglas de la @tbl-validacion y separa los datos crudos (`data/raw/`, que no se modifican) de los procesados (`data/processed/`).
+
+```{r}
+#| label: tbl-validacion
+#| tbl-cap: "Validación de los datos crudos."
+kable(val, col.names = c("Regla", "Cumple?", "Detalle"))
+```
+
+Se eliminaron `r val$detalle[nrow(val)]` puntos sin NDVI, y quedan `r t1$n[1]` puntos (clase 2 = `r t1$n[3]`; clase 5 = `r t1$n[5]`).
+
+**Exploración** - estadística descriptiva; como la elevación no es normal (Shapiro-Wilk, p \< 0,01), las clases se compararon con la prueba de Mann–Whitney.
+
+**Variogramas de la elevación** - extensión de 8.500 m (≈ 2/3 de la distancia máxima entre puntos) y grano de 850 m, en forma omnidireccional y en cuatro direcciones (0°, 45°, 90° y 135°; tolerancia ± 22,5°).
+
+**Modelos** - esférico, exponencial y gaussiano, ajustados primero a mano y luego con `fit.variogram` [gstat; @pebesma2004]; se eligió el de menor RMSE.
+
+**Asociación NDVI-elevación** - variogramas cruzados y coeficiente de codispersión, ρ(h) = γ~NDVI,elev~ / √(γ~NDVI~×γ~elev~) [@rukhin2008; @osorio2016].
+
+**Herramientas** - R [@rcore2026], a partir del script del curso, y QGIS para la cartografía [@qgis2025].
 
 ## 🔢 Resultados
 
-### Qué estructura espacial tiene la elevación?
+### La elevación forma un gradiente regional
 
-La clase 2 está más alta (media `r fmt(t1$media[3])` m) que la clase 5 (`r fmt(t1$media[5])` m), que además es más homogénea (DE `r fmt(t1$de[5])` m frente a `r fmt(t1$de[3])` m; Mann–Whitney, p \< 0,001).
+El variograma muestra cuánto aumenta la diferencia de elevación entre dos puntos a medida que se alejan. La clase 2 está más alta (media `r fmt(t1$media[3])` m) que la clase 5 (`r fmt(t1$media[5])` m), que además es más homogénea (DE `r fmt(t1$de[5])` m frente a `r fmt(t1$de[3])` m; Mann–Whitney, p \< 0,001) (@fig-box).
 
 ```{r}
 #| label: fig-box
@@ -92,7 +100,7 @@ La clase 2 está más alta (media `r fmt(t1$media[3])` m) que la clase 5 (`r fmt
 include_graphics("figures/fig2_boxplots.png")
 ```
 
-En los tres conjuntos, los puntos cercanos tienen elevaciones casi iguales (efecto pepita ≈ 0). En todo el parque, la semivarianza crece sin estabilizarse, pues la elevación se comporta como un gradiente regional (un plano de tendencia explica el 34% de su variación, con ascenso hacia el este y el sur). La variación es mayor en las direcciones E–O y NO–SE; en N–S sube y vuelve a bajar (efecto agujero), como al cruzar cordones y quebradas.
+En los tres conjuntos, los puntos cercanos tienen elevaciones casi iguales (efecto pepita ≈ 0). En todo el parque, la semivarianza crece sin estabilizarse, pues la elevación se comporta como un gradiente regional (un plano de tendencia explica el 34% de su variación, con ascenso hacia el este y el sur). La variación es mayor en las direcciones E–O y NO–SE; en N–S sube y vuelve a bajar (efecto agujero), como al cruzar cordones y quebradas (@fig-dir).
 
 ```{r}
 #| label: fig-dir
@@ -100,7 +108,9 @@ En los tres conjuntos, los puntos cercanos tienen elevaciones casi iguales (efec
 include_graphics("figures/fig4_direccionales.png")
 ```
 
-### Cómo cambia la estructura entre conjuntos?
+### Al filtrar por vigor, los parches de elevación se achican
+
+Comparar las clases muestra si el vigor de la vegetación se asocia a una parte del gradiente (@fig-vario).
 
 ```{r}
 #| label: fig-vario
@@ -118,9 +128,11 @@ kable(data.frame(t2$conjunto, modelo_es[t2$modelo], fmt(t2$nugget), fmt(t2$meset
                     "Pepita/meseta (%)", "r", "RMSE (m²)"), row.names = FALSE)
 ```
 
-En los tres conjuntos la razón pepita/meseta es menor al 5%, sugeriendo dependencia espacial fuerte. Al filtrar por vigor, el tamaño de los "parches" de elevación baja de \> 9 km (todo el parque) a \~`r fmt(t2$rango_practico[2]/1000, 1)` km (clase 2) y \~`r fmt(t2$rango_practico[3]/1000, 1)` km (clase 5). Solo la clase 5 alcanza una meseta similar a su varianza, pues ocupa un rango altitudinal estrecho en la parte baja del parque, mientras que la clase 2 recorre casi todo el gradiente.
+En los tres conjuntos la razón pepita/meseta es menor al 5%, lo que sugiere dependencia espacial fuerte (@tbl-modelos). Al filtrar por vigor, el tamaño de los "parches" de elevación baja de \> 9 km (todo el parque) a \~`r fmt(t2$rango_practico[2]/1000, 1)` km (clase 2) y \~`r fmt(t2$rango_practico[3]/1000, 1)` km (clase 5). Solo la clase 5 alcanza una meseta similar a su varianza, pues ocupa un rango altitudinal estrecho en la parte baja del parque, mientras que la clase 2 recorre casi todo el gradiente.
 
-### Cómo se relacionan NDVI y elevación?
+### La relación NDVI-elevación es fuerte solo a escala de paisaje
+
+La codispersión indica si dos variables cambian juntas a una misma distancia (@fig-codisp).
 
 ```{r}
 #| label: fig-codisp
@@ -128,7 +140,7 @@ En los tres conjuntos la razón pepita/meseta es menor al 5%, sugeriendo depende
 include_graphics("figures/fig5_cruzado_codispersion.png")
 ```
 
-La relación es negativa (más alto, menos verde), pero solo es fuerte a escala de paisaje (ρ entre `r fmt(t3$rho_primer_lag[1], 2)` y `r fmt(t3$rho_max[1], 2)`, máxima en E–O). Dentro de las clases es débil (ρ medio `r fmt(t3$rho_medio[2], 2)` y `r fmt(t3$rho_medio[3], 2)`), pues al acotar el NDVI se elimina la variación que organiza la elevación.
+La relación es negativa (más alto, menos verde), pero solo es fuerte a escala de paisaje (ρ entre `r fmt(t3$rho_primer_lag[1], 2)` y `r fmt(t3$rho_max[1], 2)`, máxima en E–O) (@fig-codir). Dentro de las clases es débil (ρ medio `r fmt(t3$rho_medio[2], 2)` y `r fmt(t3$rho_medio[3], 2)`), pues al acotar el NDVI se elimina la variación que organiza la elevación.
 
 ```{r}
 #| label: fig-codir
@@ -136,7 +148,7 @@ La relación es negativa (más alto, menos verde), pero solo es fuerte a escala 
 include_graphics("figures/fig6_codispersion_direccional.png")
 ```
 
-A escala fina (grano de 200 m, como en el ejercicio de clases), el NDVI de la clase 2 forma parches más homogéneos y grandes (pepita `r fmt(nf$nugget_meseta_pct[1])`% de la meseta; rango `r fmt(nf$rango_practico[1])` m) y el de la clase 5, más heterogéneos y pequeños (`r fmt(nf$nugget_meseta_pct[2])`%; `r fmt(nf$rango_practico[2])` m).
+A escala fina (grano de 200 m, como en el ejercicio de clases), el NDVI de la clase 2 forma parches más homogéneos y grandes (pepita `r fmt(nf$nugget_meseta_pct[1])`% de la meseta; rango `r fmt(nf$rango_practico[1])` m) y el de la clase 5, más heterogéneos y pequeños (`r fmt(nf$nugget_meseta_pct[2])`%; `r fmt(nf$rango_practico[2])` m) (@fig-ndvi).
 
 ```{r}
 #| label: fig-ndvi
@@ -155,7 +167,9 @@ include_graphics("figures/fig7_ndvi_escala_fina.png")
 - La elevación es una variable estable en el espacio (pepita ≈ 0) que organiza el parque como un gradiente de varios kilómetros, orientado sobre todo E–O y NO–SE.
 - El vigor alto (clase 5) se concentra en quebradas y laderas bajas del sector occidental; el vigor bajo (clase 2), en los sectores altos del oriente.
 - La relación inversa NDVI–elevación es un fenómeno de paisaje. Dentro de cada clase, el vigor depende de controles más finos, como la exposición de la ladera, el suelo y disturbios como el fuego y la sequía [@quintanilla1996; @miranda2020].
-- Limitaciones: una sola fecha de NDVI, un grano de 850 m y una tendencia regional de la elevación que no fue removida.
+- Las limitaciones son una sola fecha de NDVI, un grano de 850 m y una tendencia regional de la elevación que no fue removida.
+
+El informe completo está en [taller_3_informe.docx](informe/taller_3_informe.docx), y el código, en el [repositorio](https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_3).
 
 ## 📚 Referencias
 

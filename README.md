@@ -6,8 +6,7 @@ Portafolio de los tres talleres del curso AGR-3019 Teledetección Ambiental (PUC
 
 ⚠️ **Los datos, los enunciados y los scripts base del curso no están en este repositorio**, pues fueron entregados por el profesor y no son de mi autoría. Aquí están solo el código, las tablas de resultados, las figuras y los informes que elaboré. ⚠️
 
-> Para ver los resultados, ir al sitio <https://runaweay.github.io/teledeteccion_ambiental/>.
-> Allí están el contexto, los métodos, las figuras, las conclusiones y las referencias de cada taller.
+> Para ver los resultados, ir al sitio <https://runaweay.github.io/teledeteccion_ambiental/>. Allí están el contexto, los métodos, las figuras, las conclusiones y las referencias de cada taller.
 
 ## 📂 Contenido
 
@@ -20,13 +19,13 @@ Portafolio de los tres talleres del curso AGR-3019 Teledetección Ambiental (PUC
 
 ## ❓ Preguntas
 
-1. **Taller 1** - Son comparables Sentinel-2 y Landsat 8 en la cuenca Aguas de Ramón, y cómo responden el NDVI y el NDWI de las especies esclerófilas?
-2. **Taller 2** - Cómo se distribuyen los árboles en una ladera de exposición norte, y qué papel tienen el NDVI y la topografía?
-3. **Taller 3** - A qué distancias se organiza la elevación en el PN La Campana, y cómo se asocia con el NDVI?
+1.  **Taller 1** - Son comparables Sentinel-2 y Landsat 8 en la cuenca Aguas de Ramón, y cómo responden el NDVI y el NDWI de las especies esclerófilas?
+2.  **Taller 2** - Cómo se distribuyen los árboles en una ladera de exposición norte, y qué papel tienen el NDVI y la topografía?
+3.  **Taller 3** - A qué distancias se organiza la elevación en el PN La Campana, y cómo se asocia con el NDVI?
 
 ## 📁 Estructura del repositorio
 
-```
+```         
 teledeteccion_ambiental/
 ├── index.qmd, _quarto.yml   #sitio del curso (Quarto)
 ├── docs/                    #sitio generado (GitHub Pages)
@@ -50,15 +49,15 @@ Antes de cada análisis, un script de validación (`00_validacion.R` en los tall
 
 Desarrollado con R 4.6.2 y Quarto. Las versiones de los paquetes están en el `renv.lock` de cada taller, y las rutas usan `here()`, sin `setwd()` ni rutas absolutas.
 
-1. Clonar el repositorio y abrir `taller_X/taller_X.Rproj` en RStudio.
-2. Pedir los datos al profesor del curso y guardarlos en `taller_X/data/raw/`.
-3. Instalar los paquetes con las mismas versiones con `renv::restore()`.
-4. Ejecutar los scripts de `scripts/` en orden numérico (en el taller 3, `source("scripts/00_ejecutar_todo.R")`).
-5. En la Terminal, desde la carpeta raíz, ejecutar `quarto render` para actualizar el sitio en `docs/`.
+1.  Clonar el repositorio y abrir `taller_X/taller_X.Rproj` en RStudio.
+2.  Pedir los datos al profesor del curso y guardarlos en `taller_X/data/raw/`.
+3.  Instalar los paquetes con las mismas versiones con `renv::restore()`.
+4.  Ejecutar los scripts de `scripts/` en orden numérico (en el taller 3, `source("scripts/00_ejecutar_todo.R")`).
+5.  En la Terminal, desde la carpeta raíz, ejecutar `quarto render` para actualizar el sitio en `docs/`.
 
 ## 👾 Uso de inteligencia artificial
 
-Usé Claude (Anthropic) como apoyo en la programación en R, la búsqueda de literatura, la organización del repositorio y la revisión de textos. Revisé todos los análisis, valores y fuentes, y soy responsable del contenido final.
+Usé Claude (Anthropic) como apoyo en la programación en R y la búsqueda de literatura. Revisé todos los análisis, valores y fuentes, y soy responsable del contenido final.
 
 ## 🙌 Créditos
 

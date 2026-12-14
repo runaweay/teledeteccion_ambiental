@@ -27,7 +27,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -113,15 +133,16 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Contenido</h2>
    
   <ul>
-  <li><a href="#datos" id="toc-datos" class="nav-link active" data-scroll-target="#datos">📊 Datos</a></li>
+  <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto">🌄 Contexto</a></li>
   <li><a href="#metodología" id="toc-metodología" class="nav-link" data-scroll-target="#metodología">🧪 Metodología</a></li>
   <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados">🔢 Resultados</a>
   <ul class="collapse">
-  <li><a href="#escala-de-cuenca" id="toc-escala-de-cuenca" class="nav-link" data-scroll-target="#escala-de-cuenca">Escala de cuenca</a></li>
-  <li><a href="#polígonos-de-quillay-y-peumo" id="toc-polígonos-de-quillay-y-peumo" class="nav-link" data-scroll-target="#polígonos-de-quillay-y-peumo">Polígonos de quillay y peumo</a></li>
-  <li><a href="#ndvi-y-ndwi-por-especie" id="toc-ndvi-y-ndwi-por-especie" class="nav-link" data-scroll-target="#ndvi-y-ndwi-por-especie">NDVI y NDWI por especie</a></li>
+  <li><a href="#los-sensores-no-coinciden-a-escala-de-cuenca" id="toc-los-sensores-no-coinciden-a-escala-de-cuenca" class="nav-link" data-scroll-target="#los-sensores-no-coinciden-a-escala-de-cuenca">Los sensores no coinciden a escala de cuenca</a></li>
+  <li><a href="#en-el-quillay-y-el-peumo-la-comparabilidad-depende-de-la-escala" id="toc-en-el-quillay-y-el-peumo-la-comparabilidad-depende-de-la-escala" class="nav-link" data-scroll-target="#en-el-quillay-y-el-peumo-la-comparabilidad-depende-de-la-escala">En el quillay y el peumo, la comparabilidad depende de la escala</a></li>
+  <li><a href="#el-dosel-pesa-más-que-la-especie" id="toc-el-dosel-pesa-más-que-la-especie" class="nav-link" data-scroll-target="#el-dosel-pesa-más-que-la-especie">El dosel pesa más que la especie</a></li>
   </ul></li>
   <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones">📝 Conclusiones</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">📚 Referencias</a></li>
   </ul>
 </nav>
     </div>
@@ -131,20 +152,27 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Comparabilidad entre Sentinel-2 y Landsat 8 y respuesta espectral de la vegetación esclerófila en la cuenca Aguas de Ramón</h1>
-<p class="subtitle lead">Taller 1 - AGR-3019 Teledetección Ambiental (Dr.&nbsp;Marcelo D. Miranda)</p>
+<p class="subtitle lead">Taller 1 del curso AGR-3019 Teledetección Ambiental, impartido por el Dr.&nbsp;Marcelo D. Miranda</p>
 </div>
 
 
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Autor/a</div>
+  <div class="quarto-title-meta-heading">Afiliación</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author"><a href="https://github.com/runaweay">Mariana dos Santos Moreno</a> </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Doctorado en Ciencias de la Agricultura y la Naturaleza, PUC Chile
+          </p>
+      </div>
+  </div>
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Autor/a</div>
-    <div class="quarto-title-meta-contents">
-             <p><a href="https://github.com/runaweay">Mariana dos Santos Moreno</a> </p>
-          </div>
-  </div>
-    
+      
     <div>
     <div class="quarto-title-meta-heading">Fecha de publicación</div>
     <div class="quarto-title-meta-contents">
@@ -160,16 +188,10 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-simple callout-note no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<p>📄 Informe completo (en portugués): <a href="informe/taller_1_informe.pdf">taller_1_informe.pdf</a>. Código: <a href="https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_1">repositorio</a>.</p>
-</div>
-</div>
-</div>
+<section id="contexto" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="contexto">🌄 Contexto</h2>
+<p>Chile central es uno de los <em>hotspots</em> de biodiversidad del planeta <span class="citation" data-cites="myers2000">(<a href="#ref-myers2000" role="doc-biblioref">Myers et&nbsp;al., 2000</a>)</span>. En la precordillera de Santiago, la vegetación esclerófila forma un mosaico que depende de la exposición de las laderas, pues las de exposición sur son más húmedas y sostienen bosques más cerrados que las de exposición norte <span class="citation" data-cites="armesto1978">(<a href="#ref-armesto1978" role="doc-biblioref">Armesto &amp; Martínez, 1978</a>)</span>. Desde 2010, la megasequía redujo las lluvias entre 25 y 45% y afectó a la vegetación de la región <span class="citation" data-cites="garreaud2017">(<a href="#ref-garreaud2017" role="doc-biblioref">Garreaud et&nbsp;al., 2017</a>)</span>, y las imágenes satelitales son una de las formas de seguir esos cambios.</p>
+<p>Sentinel-2 y Landsat 8 ofrecen juntos imágenes de 10 a 30 m cada menos de cinco días <span class="citation" data-cites="zhang2018">(<a href="#ref-zhang2018" role="doc-biblioref">Zhang et&nbsp;al., 2018</a>)</span> y son la base de productos armonizados <span class="citation" data-cites="claverie2018">(<a href="#ref-claverie2018" role="doc-biblioref">Claverie et&nbsp;al., 2018</a>)</span>. Pero usarlos en conjunto supone que sus reflectancias son comparables, y en terreno montañoso la iluminación cambia con la orientación y la pendiente de las laderas <span class="citation" data-cites="riano2003">(<a href="#ref-riano2003" role="doc-biblioref">Riaño et&nbsp;al., 2003</a>)</span>. Este taller pone a prueba esa comparabilidad en la cuenca Aguas de Ramón.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -193,18 +215,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Las reflectancias de Sentinel-2 MSI y Landsat 8 OLI son comparables en la cuenca Aguas de Ramón (precordillera de Santiago), tanto en la cuenca completa como en los polígonos dominados por quillay (<em>Quillaja saponaria</em>, QS) y peumo (<em>Cryptocarya alba</em>, CA)? Cómo responden el NDVI y el NDWI de las especies arbóreas?</p>
+<p>Las reflectancias de Sentinel-2 MSI y Landsat 8 OLI son comparables en la cuenca Aguas de Ramón, tanto en la cuenca completa como en los polígonos dominados por quillay (<em>Quillaja saponaria</em>, QS) y peumo (<em>Cryptocarya alba</em>, CA)? Cómo responden el NDVI y el NDWI de las especies arbóreas?</p>
 </div>
-</div>
-<div id="fig-area" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="figures/rgb_b4_b3_b2_s2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;1.. Composición RGB de Sentinel-2 (B4-B3-B2), verano de 2020. Elaboración: @runaweay."><img src="figures/rgb_b4_b3_b2_s2.png" class="img-fluid figure-img" width="561"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;1.. Composición RGB de Sentinel-2 (B4-B3-B2), verano de 2020. Elaboración: @runaweay.
-</figcaption>
-</figure>
 </div>
 
 <div class="no-row-height column-margin column-container"><div class="">
@@ -218,48 +230,140 @@ Figura&nbsp;1.. Composición RGB de Sentinel-2 (B4-B3-B2), verano de 2020. Elabo
 <li><strong>D de Kolmogorov-Smirnov</strong> - mayor distancia entre dos distribuciones.</li>
 <li><strong>η² parcial</strong> - parte de la variación explicada por un factor.</li>
 </ul>
-</div></div><section id="datos" class="level2">
-<h2 class="anchored" data-anchor-id="datos">📊 Datos</h2>
-<p>Los datos fueron entregados en el curso, incluyendo una imagen Sentinel-2 (12 bandas a 10 m) y una Landsat 8 (B1-B7 a 30 m) del verano de 2020, en WGS 84 UTM 19S, más el límite de la cuenca, la red de drenaje y los polígonos de vegetación del Catastro de Recursos Vegetacionales de CONAF (especie dominante de cada polígono).</p>
-</section>
+</div></div></section>
 <section id="metodología" class="level2">
 <h2 class="anchored" data-anchor-id="metodología">🧪 Metodología</h2>
-<ul>
-<li><strong>Preguntas 1 y 2</strong> - seis bandas equivalentes (azul, verde, rojo, NIR, SWIR1 y SWIR2) comparadas píxel a píxel, tras remuestrear Sentinel-2 a la grilla de 30 m de Landsat 8 (promedio). Métricas: correlación (r), pendiente, sesgo y RMSE; estadístico D de Kolmogorov-Smirnov; y agregación a 90 y 150 m para separar desalineación geométrica de diferencias radiométricas.</li>
-<li><strong>Pregunta 3</strong> - NDVI y NDWI (Gao) con Sentinel-2, usando el polígono como unidad muestral para evitar pseudorreplicación. Kruskal-Wallis entre especies y modelo lineal índice ~ cobertura + especie.</li>
-<li><strong>Scripts</strong> - <code>01_estadistica_sentinel2.R</code> y <code>02_estadistica_landsat8.R</code> (estadística descriptiva, a partir del script base del curso) y <code>03_comparacion_sensores.R</code> (comparaciones y pruebas).</li>
-</ul>
+<p><strong>Área de estudio</strong> - la cuenca Aguas de Ramón está en la precordillera de Santiago (<a href="#fig-area" class="quarto-xref">Figura&nbsp;1</a>). Según el Catastro de Recursos Vegetacionales de CONAF, sus principales especies arbóreas dominantes son el quillay, el litre (<em>Lithraea caustica</em>), el peumo y el espino.</p>
+<div id="fig-area" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/rgb_b4_b3_b2_s2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;1.. Composición RGB de Sentinel-2 (B4-B3-B2), verano de 2020. Elaboración: @runaweay."><img src="figures/rgb_b4_b3_b2_s2.png" class="img-fluid figure-img" width="561"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.. Composición RGB de Sentinel-2 (B4-B3-B2), verano de 2020. Elaboración: @runaweay.
+</figcaption>
+</figure>
+</div>
+<p><strong>Datos</strong> - una imagen Sentinel-2 (12 bandas a 10 m) y una Landsat 8 (B1-B7 a 30 m) del verano de 2020, en WGS 84/UTM 19S, más el límite de la cuenca, la red de drenaje y los polígonos de vegetación del catastro de CONAF, con la especie dominante de cada polígono.</p>
+<p><strong>Control de calidad</strong> - antes del análisis, <code>scripts/00_validacion.R</code> revisa los archivos según las reglas de la <a href="#tbl-validacion" class="quarto-xref">Tabla&nbsp;1</a>, sin modificar los datos crudos.</p>
+<div class="cell">
+<div id="tbl-validacion" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-validacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1.. Validación de los datos crudos.
+</figcaption>
+<div aria-describedby="tbl-validacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 55%">
+<col style="width: 7%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Regla</th>
+<th style="text-align: left;">Cumple?</th>
+<th style="text-align: left;">Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Archivos presentes</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mismo sistema de coordenadas (EPSG:32719) en imágenes y capas</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">EPSG:32719</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Resolución Sentinel-2 = 10 m</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">10 x 10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Resolución Landsat 8 = 30 m</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">30 x 30</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sentinel-2 con 12 bandas</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Reflectancia Sentinel-2 en [0, 1]</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">0.003 a 0.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Reflectancia Landsat 8 (B1-B7) en [0, 1]</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">-0.005 a 0.47</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Las imágenes cubren la cuenca</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Campo ID_ESP1 en la vegetación</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">CA=10; ES=8; KA=2; LC=49; QS=88</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Geometrías válidas en la vegetación</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">1 inválidas (se corrigen en los scripts)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">% de NA en la banda 1 (S2 / L8)</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">0 / 0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Comparación entre sensores</strong> - seis bandas equivalentes (azul, verde, rojo, NIR, SWIR1 y SWIR2) se compararon píxel a píxel, tras remuestrear Sentinel-2 a la grilla de 30 m de Landsat 8 (promedio). Se calcularon la correlación (r), la pendiente, el sesgo, el RMSE y el estadístico D de Kolmogorov-Smirnov, y los píxeles se agregaron a 90 y 150 m para separar la desalineación geométrica de las diferencias radiométricas.</p>
+<p><strong>Índices por especie</strong> - el NDVI y el NDWI (Gao) se calcularon con Sentinel-2, usando el polígono como unidad muestral para evitar pseudorreplicación, y se compararon con Kruskal-Wallis entre especies y con el modelo lineal índice ~ cobertura + especie.</p>
+<p><strong>Herramientas</strong> - R <span class="citation" data-cites="rcore2026">(<a href="#ref-rcore2026" role="doc-biblioref">R Core Team, 2026</a>)</span>, con <code>01_estadistica_sentinel2.R</code> y <code>02_estadistica_landsat8.R</code> (estadística descriptiva, a partir del script base del curso) y <code>03_comparacion_sensores.R</code> (comparaciones y pruebas).</p>
 </section>
 <section id="resultados" class="level2">
 <h2 class="anchored" data-anchor-id="resultados">🔢 Resultados</h2>
-<section id="escala-de-cuenca" class="level3">
-<h3 class="anchored" data-anchor-id="escala-de-cuenca">Escala de cuenca</h3>
-<p>La concordancia entre sensores fue baja (r = 0,10-0,52). Landsat 8 mostró un sesgo negativo sistemático en todas las bandas (-0,023 a -0,034 de reflectancia) y errores relativos de 34-70%. Agregar los píxeles no mejoró la correlación ni redujo el sesgo: las diferencias son sobre todo radiométricas.</p>
+<section id="los-sensores-no-coinciden-a-escala-de-cuenca" class="level3">
+<h3 class="anchored" data-anchor-id="los-sensores-no-coinciden-a-escala-de-cuenca">Los sensores no coinciden a escala de cuenca</h3>
+<p>Si los dos sensores fueran intercambiables, sus reflectancias deberían ubicarse sobre la línea 1:1. La concordancia fue baja (r = 0,10-0,52), y Landsat 8 mostró un sesgo negativo sistemático en todas las bandas (-0,023 a -0,034 de reflectancia), con errores relativos de 34-70% (<a href="#fig-dispersion" class="quarto-xref">Figura&nbsp;2</a>). Agregar los píxeles no mejoró la correlación ni redujo el sesgo, por lo que las diferencias son sobre todo radiométricas.</p>
 <div id="fig-dispersion" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-dispersion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="figures/p1_dispersion_cuenca.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;2.. Sentinel-2 (remuestreado a 30 m) frente a Landsat 8 por banda en la cuenca. Línea discontinua: 1:1; línea roja: regresión. Elaboración: @runaweay."><img src="figures/p1_dispersion_cuenca.png" class="img-fluid figure-img" width="576"></a>
+<a href="figures/p1_dispersion_cuenca.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;2.. Sentinel-2 (remuestreado a 30 m) frente a Landsat 8 por banda en la cuenca. Línea discontinua = 1:1; línea roja = regresión. Elaboración: @runaweay."><img src="figures/p1_dispersion_cuenca.png" class="img-fluid figure-img" width="576"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dispersion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.. Sentinel-2 (remuestreado a 30 m) frente a Landsat 8 por banda en la cuenca. Línea discontinua: 1:1; línea roja: regresión. Elaboración: @runaweay.
+Figura&nbsp;2.. Sentinel-2 (remuestreado a 30 m) frente a Landsat 8 por banda en la cuenca. Línea discontinua = 1:1; línea roja = regresión. Elaboración: @runaweay.
 </figcaption>
 </figure>
 </div>
-<p>El SWIR fue la región más comparable, dado que a 150 m su pendiente se acercó a 1 (0,96), con un desplazamiento constante. El NIR fue el menos comparable (r = 0,02 a 150 m), porque en Landsat 8 está dominado por el sombreado topográfico.</p>
+<p>El SWIR fue la región más comparable, dado que a 150 m su pendiente se acercó a 1 (0,96), con un desplazamiento constante. El NIR fue el menos comparable (r = 0,02 a 150 m), porque en Landsat 8 está dominado por el sombreado topográfico (<a href="#fig-nir" class="quarto-xref">Figura&nbsp;3</a>).</p>
 <div id="fig-nir" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-nir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="figures/p1_nir_mismaescala.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;3.. Banda NIR con la misma escala: Sentinel-2 B8 remuestreada a 30 m y Landsat 8 B5. Elaboración: @runaweay."><img src="figures/p1_nir_mismaescala.png" class="img-fluid figure-img" width="530"></a>
+<a href="figures/p1_nir_mismaescala.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;3.. Banda NIR con la misma escala, Sentinel-2 B8 remuestreada a 30 m y Landsat 8 B5. Elaboración: @runaweay."><img src="figures/p1_nir_mismaescala.png" class="img-fluid figure-img" width="530"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;3.. Banda NIR con la misma escala: Sentinel-2 B8 remuestreada a 30 m y Landsat 8 B5. Elaboración: @runaweay.
+Figura&nbsp;3.. Banda NIR con la misma escala, Sentinel-2 B8 remuestreada a 30 m y Landsat 8 B5. Elaboración: @runaweay.
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="polígonos-de-quillay-y-peumo" class="level3">
-<h3 class="anchored" data-anchor-id="polígonos-de-quillay-y-peumo">Polígonos de quillay y peumo</h3>
-<p>La concordancia siguió baja (r = 0,15-0,47), pero el patrón cambió, visto que el SWIR, la región más concordante en la cuenca, perdió desempeño (r ≈ 0,37-0,41) y, en el peumo, el sesgo casi se duplicó. La comparabilidad entre sensores depende de la escala.</p>
+<section id="en-el-quillay-y-el-peumo-la-comparabilidad-depende-de-la-escala" class="level3">
+<h3 class="anchored" data-anchor-id="en-el-quillay-y-el-peumo-la-comparabilidad-depende-de-la-escala">En el quillay y el peumo, la comparabilidad depende de la escala</h3>
+<p>Los polígonos de una sola especie son pequeños frente a un píxel de 30 m, así que la diferencia de resolución pesa más. La concordancia siguió baja (r = 0,15-0,47), pero el patrón cambió, visto que el SWIR, la región más concordante en la cuenca, perdió desempeño (r ≈ 0,37-0,41) y, en el peumo, el sesgo casi se duplicó (<a href="#fig-qs-ca" class="quarto-xref">Figura&nbsp;4</a>).</p>
 <div id="fig-qs-ca" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-qs-ca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -271,16 +375,16 @@ Figura&nbsp;4.. Sentinel-2 frente a Landsat 8 en los polígonos de peumo (CA) y 
 </figure>
 </div>
 </section>
-<section id="ndvi-y-ndwi-por-especie" class="level3">
-<h3 class="anchored" data-anchor-id="ndvi-y-ndwi-por-especie">NDVI y NDWI por especie</h3>
-<p>El NDVI difirió entre especies (Kruskal-Wallis, H = 17,2; p &lt; 0,001), pero la cobertura del dosel explicó más variación (η<sup><sub>2</sub></sup> parcial = 0,34) que la especie (η<sup>2</sup> parcial = 0,09). Con igual cobertura, el peumo superó al litre. El NDWI no difirió entre especies.</p>
+<section id="el-dosel-pesa-más-que-la-especie" class="level3">
+<h3 class="anchored" data-anchor-id="el-dosel-pesa-más-que-la-especie">El dosel pesa más que la especie</h3>
+<p>El NDVI resume el vigor de la vegetación y el NDWI, el agua del dosel. El NDVI difirió entre especies (Kruskal-Wallis, H = 17,2; p &lt; 0,001), pero la cobertura del dosel explicó más variación (η<sup>2</sup> parcial = 0,34) que la especie (η<sup>2</sup> parcial = 0,09). Con igual cobertura, el peumo superó al litre, y el NDWI no difirió entre especies (<a href="#fig-especies" class="quarto-xref">Figura&nbsp;5</a>).</p>
 <div id="fig-especies" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-especies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="figures/p3_boxplot_indices_especie.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;5.. NDVI y NDWI (Sentinel-2) por especie dominante; cada observación es la media de un polígono. LC: litre; QS: quillay; CA: peumo; ES: espino. Elaboración: @runaweay."><img src="figures/p3_boxplot_indices_especie.png" class="img-fluid figure-img" width="615"></a>
+<a href="figures/p3_boxplot_indices_especie.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;5.. NDVI y NDWI (Sentinel-2) por especie dominante; cada observación es la media de un polígono. LC = litre; QS = quillay; CA = peumo; ES = espino. Elaboración: @runaweay."><img src="figures/p3_boxplot_indices_especie.png" class="img-fluid figure-img" width="615"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-especies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;5.. NDVI y NDWI (Sentinel-2) por especie dominante; cada observación es la media de un polígono. LC: litre; QS: quillay; CA: peumo; ES: espino. Elaboración: @runaweay.
+Figura&nbsp;5.. NDVI y NDWI (Sentinel-2) por especie dominante; cada observación es la media de un polígono. LC = litre; QS = quillay; CA = peumo; ES = espino. Elaboración: @runaweay.
 </figcaption>
 </figure>
 </div>
@@ -293,6 +397,33 @@ Figura&nbsp;5.. NDVI y NDWI (Sentinel-2) por especie dominante; cada observació
 <li>Combinar ambos sensores en terreno montañoso requiere armonización radiométrica y corrección topográfica.</li>
 <li>En verano, la señal espectral de la vegetación esclerófila depende principalmente de la estructura del dosel, más que de la especie.</li>
 </ul>
+<p>El informe completo, en portugués, está en <a href="informe/taller_1_informe.pdf">taller_1_informe.pdf</a>, y el código, en el <a href="https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_1">repositorio</a>.</p>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">📚 Referencias</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-armesto1978" class="csl-entry" role="listitem">
+Armesto, J. J., &amp; Martínez, J. A. (1978). Relations between vegetation structure and slope aspect in the <span>Mediterranean</span> region of <span>Chile</span>. <em>Journal of Ecology</em>, <em>66</em>(3), 881-889. <a href="https://doi.org/10.2307/2259301">https://doi.org/10.2307/2259301</a>
+</div>
+<div id="ref-claverie2018" class="csl-entry" role="listitem">
+Claverie, M., Ju, J., Masek, J. G., Dungan, J. L., Vermote, E. F., Roger, J.-C., Skakun, S. V., &amp; Justice, C. (2018). The <span>Harmonized Landsat and Sentinel-2</span> surface reflectance data set. <em>Remote Sensing of Environment</em>, <em>219</em>, 145-161. <a href="https://doi.org/10.1016/j.rse.2018.09.002">https://doi.org/10.1016/j.rse.2018.09.002</a>
+</div>
+<div id="ref-garreaud2017" class="csl-entry" role="listitem">
+Garreaud, R. D., Alvarez-Garreton, C., Barichivich, J., Boisier, J. P., Christie, D., Galleguillos, M., LeQuesne, C., McPhee, J., &amp; Zambrano-Bigiarini, M. (2017). The 2010–2015 megadrought in central <span>Chile</span>: impacts on regional hydroclimate and vegetation. <em>Hydrology and Earth System Sciences</em>, <em>21</em>, 6307-6327. <a href="https://doi.org/10.5194/hess-21-6307-2017">https://doi.org/10.5194/hess-21-6307-2017</a>
+</div>
+<div id="ref-myers2000" class="csl-entry" role="listitem">
+Myers, N., Mittermeier, R. A., Mittermeier, C. G., Fonseca, G. A. B. da, &amp; Kent, J. (2000). Biodiversity hotspots for conservation priorities. <em>Nature</em>, <em>403</em>, 853-858. <a href="https://doi.org/10.1038/35002501">https://doi.org/10.1038/35002501</a>
+</div>
+<div id="ref-rcore2026" class="csl-entry" role="listitem">
+R Core Team. (2026). <em>R: A language and environment for statistical computing</em>. R Foundation for Statistical Computing. <a href="https://www.R-project.org/">https://www.R-project.org/</a>
+</div>
+<div id="ref-riano2003" class="csl-entry" role="listitem">
+Riaño, D., Chuvieco, E., Salas, J., &amp; Aguado, I. (2003). Assessment of different topographic corrections in <span>Landsat-TM</span> data for mapping vegetation types. <em>IEEE Transactions on Geoscience and Remote Sensing</em>, <em>41</em>(5), 1056-1061. <a href="https://doi.org/10.1109/TGRS.2003.811693">https://doi.org/10.1109/TGRS.2003.811693</a>
+</div>
+<div id="ref-zhang2018" class="csl-entry" role="listitem">
+Zhang, H. K., Roy, D. P., Yan, L., Li, Z., Huang, H., Vermote, E., Skakun, S., &amp; Roger, J.-C. (2018). Characterization of <span>Sentinel-2A</span> and <span>Landsat-8</span> top of atmosphere, surface, and nadir <span>BRDF</span> adjusted reflectance and <span>NDVI</span> differences. <em>Remote Sensing of Environment</em>, <em>215</em>, 482-494. <a href="https://doi.org/10.1016/j.rse.2018.04.031">https://doi.org/10.1016/j.rse.2018.04.031</a>
+</div>
+</div>
 
 
 </section>
