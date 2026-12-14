@@ -31,6 +31,7 @@ ul.task-list li input[type="checkbox"] {
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -52,10 +53,6 @@ div.csl-indent {
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -65,20 +62,11 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7483f8627d4f1600aaea63c08191c6f4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No se han encontrado resultados",
     "search-matching-documents-text": "documentos encontrados",
@@ -108,7 +96,6 @@ div.csl-indent {
     <span class="navbar-title">Teledetección Ambiental - AGR-3019</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Buscar"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
@@ -147,13 +134,12 @@ div.csl-indent {
    
   <ul>
   <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto">🌄 Contexto</a></li>
-  <li><a href="#datos" id="toc-datos" class="nav-link" data-scroll-target="#datos">📊 Datos</a></li>
   <li><a href="#metodología" id="toc-metodología" class="nav-link" data-scroll-target="#metodología">🧪 Metodología</a></li>
   <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados">🔢 Resultados</a>
   <ul class="collapse">
-  <li><a href="#qué-estructura-espacial-tiene-la-elevación" id="toc-qué-estructura-espacial-tiene-la-elevación" class="nav-link" data-scroll-target="#qué-estructura-espacial-tiene-la-elevación">1. Qué estructura espacial tiene la elevación?</a></li>
-  <li><a href="#cómo-cambia-la-estructura-entre-conjuntos" id="toc-cómo-cambia-la-estructura-entre-conjuntos" class="nav-link" data-scroll-target="#cómo-cambia-la-estructura-entre-conjuntos">2. Cómo cambia la estructura entre conjuntos?</a></li>
-  <li><a href="#cómo-se-relacionan-ndvi-y-elevación" id="toc-cómo-se-relacionan-ndvi-y-elevación" class="nav-link" data-scroll-target="#cómo-se-relacionan-ndvi-y-elevación">3. Cómo se relacionan NDVI y elevación?</a></li>
+  <li><a href="#la-elevación-forma-un-gradiente-regional" id="toc-la-elevación-forma-un-gradiente-regional" class="nav-link" data-scroll-target="#la-elevación-forma-un-gradiente-regional">La elevación forma un gradiente regional</a></li>
+  <li><a href="#al-filtrar-por-vigor-los-parches-de-elevación-se-achican" id="toc-al-filtrar-por-vigor-los-parches-de-elevación-se-achican" class="nav-link" data-scroll-target="#al-filtrar-por-vigor-los-parches-de-elevación-se-achican">Al filtrar por vigor, los parches de elevación se achican</a></li>
+  <li><a href="#la-relación-ndvi-elevación-es-fuerte-solo-a-escala-de-paisaje" id="toc-la-relación-ndvi-elevación-es-fuerte-solo-a-escala-de-paisaje" class="nav-link" data-scroll-target="#la-relación-ndvi-elevación-es-fuerte-solo-a-escala-de-paisaje">La relación NDVI-elevación es fuerte solo a escala de paisaje</a></li>
   </ul></li>
   <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones">📝 Conclusiones</a></li>
   <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">📚 Referencias</a></li>
@@ -161,12 +147,12 @@ div.csl-indent {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Cambios de escala en la relación NDVI-elevación en el Parque Nacional La Campana, Chile central</h1>
-<p class="subtitle lead">Taller 3 - AGR-3019 Teledetección Ambiental (Dr.&nbsp;Marcelo D. Miranda)</p>
+<p class="subtitle lead">Taller 3 del curso AGR-3019 Teledetección Ambiental, impartido por el Dr.&nbsp;Marcelo D. Miranda</p>
 </div>
 
 
@@ -190,7 +176,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Fecha de publicación</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">13 de diciembre de 2026</p>
+      <p class="date">14 de diciembre de 2026</p>
     </div>
   </div>
   
@@ -202,27 +188,70 @@ div.csl-indent {
 </header>
 
 
-<div class="callout callout-style-simple callout-note no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<p>📄 Informe completo entregado: <a href="informe/taller_3_informe.docx">taller_3_informe.docx</a>. Código y datos: <a href="https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_3">repositorio</a>.</p>
-</div>
-</div>
-</div>
-<section id="contexto" class="level2">
+<section id="contexto" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="contexto">🌄 Contexto</h2>
-<p>Chile central es uno de los <em>hotspots</em> de biodiversidad del planeta <span class="citation" data-cites="myers2000">(<a href="#ref-myers2000" role="doc-biblioref">Myers et&nbsp;al. 2000</a>)</span>. Con veranos secos y prolongados, el agua es el principal factor limitante y la topografía la redistribuye, dado que las laderas de exposición sur son más húmedas y sostienen bosque esclerófilo, mientras que las de exposición norte son xéricas y presentan matorral <span class="citation" data-cites="armesto1978 badano2005">(<a href="#ref-armesto1978" role="doc-biblioref">Armesto y Martínez 1978</a>; <a href="#ref-badano2005" role="doc-biblioref">Badano et&nbsp;al. 2005</a>)</span>. La posición topográfica modula además el vigor (NDVI) y la condición hídrica de la vegetación en quebradas de Chile central <span class="citation" data-cites="garridoleiva2026">(<a href="#ref-garridoleiva2026" role="doc-biblioref">Garrido-Leiva et&nbsp;al. 2026</a>)</span>, y la megasequía iniciada en 2010 <span class="citation" data-cites="garreaud2020">(<a href="#ref-garreaud2020" role="doc-biblioref">Garreaud et&nbsp;al. 2020</a>)</span> redujo el NDVI de los bosques esclerófilos de la región <span class="citation" data-cites="miranda2020">(<a href="#ref-miranda2020" role="doc-biblioref">Miranda et&nbsp;al. 2020</a>)</span>.</p>
-<p>El Parque Nacional La Campana (comunas de Olmué e Hijuelas, Región de Valparaíso) abarca un gradiente altitudinal de ~380 a más de 2.100 m s.n.m. en pocos kilómetros, con mosaicos de bosque esclerófilo, palmar de <em>Jubaea chilensis</em> y matorral <span class="citation" data-cites="quintanilla1996">(<a href="#ref-quintanilla1996" role="doc-biblioref">Quintanilla 1996</a>)</span>. Este trabajo pregunta a qué distancias se organiza la elevación y cuánto de esa organización se transmite al vigor de la vegetación, comparando todo el paisaje con dos clases de NDVI que no se traslapan: la clase 2 (vigor bajo) y la clase 5 (vigor alto).</p>
+<p>Chile central es uno de los <em>hotspots</em> de biodiversidad del planeta <span class="citation" data-cites="myers2000">(<a href="#ref-myers2000" role="doc-biblioref">Myers et&nbsp;al., 2000</a>)</span>. Con veranos secos y prolongados, el agua es el principal factor limitante y la topografía la redistribuye, dado que las laderas de exposición sur son más húmedas y sostienen bosque esclerófilo, mientras que las de exposición norte son xéricas y presentan matorral <span class="citation" data-cites="armesto1978 badano2005">(<a href="#ref-armesto1978" role="doc-biblioref">Armesto &amp; Martínez, 1978</a>; <a href="#ref-badano2005" role="doc-biblioref">Badano et&nbsp;al., 2005</a>)</span>. La posición topográfica modula además el vigor (NDVI) y la condición hídrica de la vegetación en quebradas de Chile central <span class="citation" data-cites="garridoleiva2026">(<a href="#ref-garridoleiva2026" role="doc-biblioref">Garrido-Leiva et&nbsp;al., 2026</a>)</span>, y la megasequía iniciada en 2010 <span class="citation" data-cites="garreaud2020">(<a href="#ref-garreaud2020" role="doc-biblioref">Garreaud et&nbsp;al., 2020</a>)</span> redujo el NDVI de los bosques esclerófilos de la región <span class="citation" data-cites="miranda2020">(<a href="#ref-miranda2020" role="doc-biblioref">Miranda et&nbsp;al., 2020</a>)</span>.</p>
+<p>El Parque Nacional La Campana (comunas de Olmué e Hijuelas, Región de Valparaíso) abarca un gradiente altitudinal de ~380 a más de 2.100 m s.n.m. en pocos kilómetros, con mosaicos de bosque esclerófilo, palmar de <em>Jubaea chilensis</em> y matorral <span class="citation" data-cites="quintanilla1996">(<a href="#ref-quintanilla1996" role="doc-biblioref">Quintanilla, 1996</a>)</span>.</p>
 <!-- Foto del parque: guardar en figures/fotos/ y descomentar
-![Parque Nacional La Campana. Foto: [github.com/runaweay](https://github.com/runaweay)](figures/fotos/la_campana.jpg){width=80%}
+![Parque Nacional La Campana. Foto: \@runaweay.](figures/fotos/la_campana.jpg){width=80%}
 -->
-</section>
-<section id="datos" class="level2">
-<h2 class="anchored" data-anchor-id="datos">📊 Datos</h2>
-<p>Los datos son observaciones reales entregadas en el curso, incluyendo 1.000 puntos aleatorios con NDVI (ráster de 30 m), clases de NDVI (1 a 5) y elevación, en WGS 84/UTM 19S. Antes del análisis, <code>scripts/01_validacion.R</code> revisa ocho reglas y separa los datos crudos (<code>data/raw/</code>, que no se modifican) de los procesados (<code>data/processed/</code>):</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Datos del curso
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los datos fueron entregados por el Dr.&nbsp;Marcelo D. Miranda en el curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>🙋🏻 Pregunta
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A qué distancias se organiza la elevación en el PN La Campana, y cuánto de esa organización se transmite al vigor de la vegetación? Se compara todo el paisaje con dos clases de NDVI que no se traslapan, la clase 2 (vigor bajo) y la clase 5 (vigor alto).</p>
+</div>
+</div>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p><strong>Glosario</strong></p>
+<ul>
+<li><strong>Variograma</strong> - cuánto difieren dos puntos según la distancia entre ellos.</li>
+<li><strong>Pepita (C0)</strong> - diferencia entre puntos muy cercanos.</li>
+<li><strong>Meseta (C)</strong> - valor donde el variograma se estabiliza.</li>
+<li><strong>Rango</strong> - distancia hasta la que los puntos se parecen.</li>
+<li><strong>Codispersión (ρ)</strong> - asociación entre dos variables según la distancia.</li>
+<li><strong>Efecto agujero</strong> - el variograma sube y vuelve a bajar.</li>
+</ul>
+</div></div></section>
+<section id="metodología" class="level2">
+<h2 class="anchored" data-anchor-id="metodología">🧪 Metodología</h2>
+<p><strong>Área de estudio</strong> - el Parque Nacional La Campana, en la cordillera de la Costa de la Región de Valparaíso (<a href="#fig-mapa" class="quarto-xref">Figura&nbsp;1</a>).</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-mapa" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mapa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/fig1_mapa_qgis.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;1. (a) NDVI y (b) clases de NDVI con los puntos analizados. Elaborado en QGIS. Elaboración: @runaweay."><img src="figures/fig1_mapa_qgis.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mapa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1. (a) NDVI y (b) clases de NDVI con los puntos analizados. Elaborado en QGIS. Elaboración: @runaweay.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Datos</strong> - observaciones reales entregadas en el curso, con 1.000 puntos aleatorios con NDVI (ráster de 30 m), clases de NDVI (1 a 5) y elevación, en WGS 84/UTM 19S.</p>
+<p><strong>Control de calidad</strong> - antes del análisis, <code>scripts/01_validacion.R</code> revisa los datos según las reglas de la <a href="#tbl-validacion" class="quarto-xref">Tabla&nbsp;1</a> y separa los datos crudos (<code>data/raw/</code>, que no se modifican) de los procesados (<code>data/processed/</code>).</p>
 <div class="cell">
 <div id="tbl-validacion" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -236,7 +265,7 @@ Tabla&nbsp;1. Validación de los datos crudos.
 <tr class="header">
 <th style="text-align: left;">Regla</th>
 <th style="text-align: left;">Cumple?</th>
-<th style="text-align: right;">Casos</th>
+<th style="text-align: right;">Detalle</th>
 </tr>
 </thead>
 <tbody>
@@ -292,78 +321,60 @@ Tabla&nbsp;1. Validación de los datos crudos.
 </figure>
 </div>
 </div>
-<p>Se eliminaron 7 puntos sin NDVI; quedan <strong>993</strong> puntos (clase 2 = 163; clase 5 = 255).</p>
-<div class="cell">
-<div class="cell-output-display">
-<div id="fig-mapa" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-mapa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig1_mapa_qgis.png" class="img-fluid figure-img">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mapa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;1. (a) NDVI y (b) clases de NDVI con los puntos analizados. Elaborado en QGIS. Elaboración: <a href="https://github.com/runaweay">github.com/runaweay</a>
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="metodología" class="level2">
-<h2 class="anchored" data-anchor-id="metodología">🧪 Metodología</h2>
-<ul>
-<li><strong>Exploración:</strong> estadística descriptiva; como la elevación no es normal (Shapiro-Wilk, p &lt; 0,01), las clases se compararon con la prueba de Mann–Whitney.</li>
-<li><strong>Variogramas de la elevación:</strong> extensión de 8.500 m (≈ 2/3 de la distancia máxima entre puntos) y grano de 850 m, en forma omnidireccional y en cuatro direcciones (0°, 45°, 90° y 135°; tolerancia ± 22,5°).</li>
-<li><strong>Modelos:</strong> esférico, exponencial y gaussiano, ajustados primero a mano y luego con <code>fit.variogram</code> [gstat; <span class="citation" data-cites="pebesma2004">Pebesma (<a href="#ref-pebesma2004" role="doc-biblioref">2004</a>)</span>]; se eligió el de menor RMSE.</li>
-<li><strong>Asociación NDVI-elevación:</strong> variogramas cruzados y coeficiente de codispersión, ρ(h) = γ<sub>NDVI,elev</sub> / √(γ<sub>NDVI</sub>×γ<sub>elev</sub>) <span class="citation" data-cites="rukhin2008 osorio2016">(<a href="#ref-rukhin2008" role="doc-biblioref">Rukhin y Vallejos 2008</a>; <a href="#ref-osorio2016" role="doc-biblioref">Osorio et&nbsp;al. 2016</a>)</span>.</li>
-<li><strong>Herramientas:</strong> R <span class="citation" data-cites="rcore2026">(<a href="#ref-rcore2026" role="doc-biblioref">R Core Team 2026</a>)</span>, a partir del script del curso, y QGIS para la cartografía <span class="citation" data-cites="qgis2025">(<a href="#ref-qgis2025" role="doc-biblioref">QGIS Development Team 2025</a>)</span>.</li>
-</ul>
+<p>Se eliminaron 7 puntos sin NDVI, y quedan 993 puntos (clase 2 = 163; clase 5 = 255).</p>
+<p><strong>Exploración</strong> - estadística descriptiva; como la elevación no es normal (Shapiro-Wilk, p &lt; 0,01), las clases se compararon con la prueba de Mann–Whitney.</p>
+<p><strong>Variogramas de la elevación</strong> - extensión de 8.500 m (≈ 2/3 de la distancia máxima entre puntos) y grano de 850 m, en forma omnidireccional y en cuatro direcciones (0°, 45°, 90° y 135°; tolerancia ± 22,5°).</p>
+<p><strong>Modelos</strong> - esférico, exponencial y gaussiano, ajustados primero a mano y luego con <code>fit.variogram</code> [gstat; <span class="citation" data-cites="pebesma2004">Pebesma (<a href="#ref-pebesma2004" role="doc-biblioref">2004</a>)</span>]; se eligió el de menor RMSE.</p>
+<p><strong>Asociación NDVI-elevación</strong> - variogramas cruzados y coeficiente de codispersión, ρ(h) = γ<sub>NDVI,elev</sub> / √(γ<sub>NDVI</sub>×γ<sub>elev</sub>) <span class="citation" data-cites="rukhin2008 osorio2016">(<a href="#ref-osorio2016" role="doc-biblioref">Osorio et&nbsp;al., 2016</a>; <a href="#ref-rukhin2008" role="doc-biblioref">Rukhin &amp; Vallejos, 2008</a>)</span>.</p>
+<p><strong>Herramientas</strong> - R <span class="citation" data-cites="rcore2026">(<a href="#ref-rcore2026" role="doc-biblioref">R Core Team, 2026</a>)</span>, a partir del script del curso, y QGIS para la cartografía <span class="citation" data-cites="qgis2025">(<a href="#ref-qgis2025" role="doc-biblioref">QGIS Development Team, 2025</a>)</span>.</p>
 </section>
 <section id="resultados" class="level2">
 <h2 class="anchored" data-anchor-id="resultados">🔢 Resultados</h2>
-<section id="qué-estructura-espacial-tiene-la-elevación" class="level3">
-<h3 class="anchored" data-anchor-id="qué-estructura-espacial-tiene-la-elevación">1. Qué estructura espacial tiene la elevación?</h3>
-<p>La clase 2 está más alta (media 1.163 m) que la clase 5 (754 m), que además es más homogénea (DE 194 m frente a 327 m; Mann–Whitney, p &lt; 0,001).</p>
+<section id="la-elevación-forma-un-gradiente-regional" class="level3">
+<h3 class="anchored" data-anchor-id="la-elevación-forma-un-gradiente-regional">La elevación forma un gradiente regional</h3>
+<p>El variograma muestra cuánto aumenta la diferencia de elevación entre dos puntos a medida que se alejan. La clase 2 está más alta (media 1.163 m) que la clase 5 (754 m), que además es más homogénea (DE 194 m frente a 327 m; Mann–Whitney, p &lt; 0,001) (<a href="#fig-box" class="quarto-xref">Figura&nbsp;2</a>).</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-box" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-box-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig2_boxplots.png" class="img-fluid figure-img">
+<a href="figures/fig2_boxplots.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;2. Elevación y NDVI por conjunto. Elaboración: @runaweay."><img src="figures/fig2_boxplots.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-box-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2. Elevación y NDVI por conjunto. Elaboración: <a href="https://github.com/runaweay">github.com/runaweay</a>
+Figura&nbsp;2. Elevación y NDVI por conjunto. Elaboración: @runaweay.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>En los tres conjuntos, los puntos cercanos tienen elevaciones casi iguales (efecto pepita ≈ 0). En todo el parque, la semivarianza crece sin estabilizarse, pues la elevación se comporta como un gradiente regional (un plano de tendencia explica el 34% de su variación, con ascenso hacia el este y el sur). La variación es mayor en las direcciones E–O y NO–SE; en N–S sube y vuelve a bajar (efecto agujero), como al cruzar cordones y quebradas.</p>
+<p>En los tres conjuntos, los puntos cercanos tienen elevaciones casi iguales (efecto pepita ≈ 0). En todo el parque, la semivarianza crece sin estabilizarse, pues la elevación se comporta como un gradiente regional (un plano de tendencia explica el 34% de su variación, con ascenso hacia el este y el sur). La variación es mayor en las direcciones E–O y NO–SE; en N–S sube y vuelve a bajar (efecto agujero), como al cruzar cordones y quebradas (<a href="#fig-dir" class="quarto-xref">Figura&nbsp;3</a>).</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-dir" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-dir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig4_direccionales.png" class="img-fluid figure-img">
+<a href="figures/fig4_direccionales.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;3. Variogramas direccionales de la elevación. Elaboración: @runaweay."><img src="figures/fig4_direccionales.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;3. Variogramas direccionales de la elevación. Elaboración: <a href="https://github.com/runaweay">github.com/runaweay</a>
+Figura&nbsp;3. Variogramas direccionales de la elevación. Elaboración: @runaweay.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="cómo-cambia-la-estructura-entre-conjuntos" class="level3">
-<h3 class="anchored" data-anchor-id="cómo-cambia-la-estructura-entre-conjuntos">2. Cómo cambia la estructura entre conjuntos?</h3>
+<section id="al-filtrar-por-vigor-los-parches-de-elevación-se-achican" class="level3">
+<h3 class="anchored" data-anchor-id="al-filtrar-por-vigor-los-parches-de-elevación-se-achican">Al filtrar por vigor, los parches de elevación se achican</h3>
+<p>Comparar las clases muestra si el vigor de la vegetación se asocia a una parte del gradiente (<a href="#fig-vario" class="quarto-xref">Figura&nbsp;4</a>).</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-vario" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-vario-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig3_variogramas.png" class="img-fluid figure-img">
+<a href="figures/fig3_variogramas.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;4. Variogramas de la elevación y modelo ajustado. C0 = efecto pepita y C = meseta, en miles de m². Elaboración: @runaweay."><img src="figures/fig3_variogramas.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vario-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;4. Variogramas de la elevación y modelo ajustado. C0 = efecto pepita y C = meseta, en miles de m². Elaboración: <a href="https://github.com/runaweay">github.com/runaweay</a>
+Figura&nbsp;4. Variogramas de la elevación y modelo ajustado. C0 = efecto pepita y C = meseta, en miles de m². Elaboración: @runaweay.
 </figcaption>
 </figure>
 </div>
@@ -438,106 +449,108 @@ Tabla&nbsp;2. Modelo seleccionado por conjunto (menor RMSE). Rango práctico: a 
 </figure>
 </div>
 </div>
-<p>En los tres conjuntos la razón pepita/meseta es menor al 5%, sugeriendo dependencia espacial fuerte. Al filtrar por vigor, el tamaño de los “parches” de elevación baja de &gt; 9 km (todo el parque) a ~6,7 km (clase 2) y ~4,8 km (clase 5). Solo la clase 5 alcanza una meseta similar a su varianza, pues ocupa un rango altitudinal estrecho en la parte baja del parque, mientras que la clase 2 recorre casi todo el gradiente.</p>
+<p>En los tres conjuntos la razón pepita/meseta es menor al 5%, lo que sugiere dependencia espacial fuerte (<a href="#tbl-modelos" class="quarto-xref">Tabla&nbsp;2</a>). Al filtrar por vigor, el tamaño de los “parches” de elevación baja de &gt; 9 km (todo el parque) a ~6,7 km (clase 2) y ~4,8 km (clase 5). Solo la clase 5 alcanza una meseta similar a su varianza, pues ocupa un rango altitudinal estrecho en la parte baja del parque, mientras que la clase 2 recorre casi todo el gradiente.</p>
 </section>
-<section id="cómo-se-relacionan-ndvi-y-elevación" class="level3">
-<h3 class="anchored" data-anchor-id="cómo-se-relacionan-ndvi-y-elevación">3. Cómo se relacionan NDVI y elevación?</h3>
+<section id="la-relación-ndvi-elevación-es-fuerte-solo-a-escala-de-paisaje" class="level3">
+<h3 class="anchored" data-anchor-id="la-relación-ndvi-elevación-es-fuerte-solo-a-escala-de-paisaje">La relación NDVI-elevación es fuerte solo a escala de paisaje</h3>
+<p>La codispersión indica si dos variables cambian juntas a una misma distancia (<a href="#fig-codisp" class="quarto-xref">Figura&nbsp;5</a>).</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-codisp" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-codisp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig5_cruzado_codispersion.png" class="img-fluid figure-img">
+<a href="figures/fig5_cruzado_codispersion.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;5. Variograma cruzado y codispersión NDVI–elevación. Elaboración: @runaweay."><img src="figures/fig5_cruzado_codispersion.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-codisp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;5. Variograma cruzado y codispersión NDVI–elevación. Elaboración: <a href="https://github.com/runaweay">github.com/runaweay</a>
+Figura&nbsp;5. Variograma cruzado y codispersión NDVI–elevación. Elaboración: @runaweay.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>La relación es negativa (más alto, menos verde), pero solo es fuerte a escala de paisaje (ρ entre -0,44 y -0,64, máxima en E–O). Dentro de las clases es débil (ρ medio -0,24 y -0,17), pues al acotar el NDVI se elimina la variación que organiza la elevación.</p>
+<p>La relación es negativa (más alto, menos verde), pero solo es fuerte a escala de paisaje (ρ entre -0,44 y -0,64, máxima en E–O) (<a href="#fig-codir" class="quarto-xref">Figura&nbsp;6</a>). Dentro de las clases es débil (ρ medio -0,24 y -0,17), pues al acotar el NDVI se elimina la variación que organiza la elevación.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-codir" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-codir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig6_codispersion_direccional.png" class="img-fluid figure-img">
+<a href="figures/fig6_codispersion_direccional.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;6. Codispersión NDVI–elevación por dirección. Elaboración: @runaweay."><img src="figures/fig6_codispersion_direccional.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-codir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;6. Codispersión NDVI–elevación por dirección. Elaboración: <a href="https://github.com/runaweay">github.com/runaweay</a>
+Figura&nbsp;6. Codispersión NDVI–elevación por dirección. Elaboración: @runaweay.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>A escala fina (grano de 200 m, como en el ejercicio de clases), el NDVI de la clase 2 forma parches más homogéneos y grandes (pepita 7% de la meseta; rango 523 m) y el de la clase 5, más heterogéneos y pequeños (51%; 405 m).</p>
+<p>A escala fina (grano de 200 m, como en el ejercicio de clases), el NDVI de la clase 2 forma parches más homogéneos y grandes (pepita 7% de la meseta; rango 523 m) y el de la clase 5, más heterogéneos y pequeños (51%; 405 m) (<a href="#fig-ndvi" class="quarto-xref">Figura&nbsp;7</a>).</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-ndvi" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ndvi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig7_ndvi_escala_fina.png" class="img-fluid figure-img">
+<a href="figures/fig7_ndvi_escala_fina.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figura&nbsp;7. NDVI a escala fina en las clases 2 y 5. Elaboración: @runaweay."><img src="figures/fig7_ndvi_escala_fina.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ndvi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;7. NDVI a escala fina en las clases 2 y 5. Elaboración: <a href="https://github.com/runaweay">github.com/runaweay</a>
+Figura&nbsp;7. NDVI a escala fina en las clases 2 y 5. Elaboración: @runaweay.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <!-- Capturas del trabajo en QGIS: guardar en figures/fotos/ y descomentar
-![Proyecto en QGIS. Elaboración: [github.com/runaweay](https://github.com/runaweay)](figures/fotos/qgis_proyecto.png){width=90%}
+![Proyecto en QGIS. Elaboración: \@runaweay.](figures/fotos/qgis_proyecto.png){width=90%}
 -->
 </section>
 </section>
 <section id="conclusiones" class="level2">
 <h2 class="anchored" data-anchor-id="conclusiones">📝 Conclusiones</h2>
 <ul>
-<li>La elevación es una variable <strong>estable en el espacio</strong> (pepita ≈ 0) que organiza el parque como un gradiente de varios kilómetros, orientado sobre todo E–O y NO–SE.</li>
-<li>El <strong>vigor alto</strong> (clase 5) se concentra en quebradas y laderas bajas del sector occidental; el <strong>vigor bajo</strong> (clase 2), en los sectores altos del oriente.</li>
-<li>La relación inversa NDVI–elevación es un fenómeno <strong>de paisaje</strong>. Dentro de cada clase, el vigor depende de controles más finos, como la exposición de la ladera, el suelo y disturbios como el fuego y la sequía <span class="citation" data-cites="quintanilla1996 miranda2020">(<a href="#ref-quintanilla1996" role="doc-biblioref">Quintanilla 1996</a>; <a href="#ref-miranda2020" role="doc-biblioref">Miranda et&nbsp;al. 2020</a>)</span>.</li>
-<li>Limitaciones: una sola fecha de NDVI, un grano de 850 m y una tendencia regional de la elevación que no fue removida.</li>
+<li>La elevación es una variable estable en el espacio (pepita ≈ 0) que organiza el parque como un gradiente de varios kilómetros, orientado sobre todo E–O y NO–SE.</li>
+<li>El vigor alto (clase 5) se concentra en quebradas y laderas bajas del sector occidental; el vigor bajo (clase 2), en los sectores altos del oriente.</li>
+<li>La relación inversa NDVI–elevación es un fenómeno de paisaje. Dentro de cada clase, el vigor depende de controles más finos, como la exposición de la ladera, el suelo y disturbios como el fuego y la sequía <span class="citation" data-cites="quintanilla1996 miranda2020">(<a href="#ref-miranda2020" role="doc-biblioref">Miranda et&nbsp;al., 2020</a>; <a href="#ref-quintanilla1996" role="doc-biblioref">Quintanilla, 1996</a>)</span>.</li>
+<li>Las limitaciones son una sola fecha de NDVI, un grano de 850 m y una tendencia regional de la elevación que no fue removida.</li>
 </ul>
+<p>El informe completo está en <a href="informe/taller_3_informe.docx">taller_3_informe.docx</a>, y el código, en el <a href="https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_3">repositorio</a>.</p>
 </section>
 <section id="referencias" class="level2">
 <h2 class="anchored" data-anchor-id="referencias">📚 Referencias</h2>
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-armesto1978" class="csl-entry" role="listitem">
-Armesto, J. J., y J. A. Martínez. 1978. <span>«Relations between vegetation structure and slope aspect in the <span>Mediterranean</span> region of <span>Chile</span>»</span>. <em>Journal of Ecology</em> 66 (3): 881-89. <a href="https://doi.org/10.2307/2259301">https://doi.org/10.2307/2259301</a>.
+Armesto, J. J., &amp; Martínez, J. A. (1978). Relations between vegetation structure and slope aspect in the <span>Mediterranean</span> region of <span>Chile</span>. <em>Journal of Ecology</em>, <em>66</em>(3), 881-889. <a href="https://doi.org/10.2307/2259301">https://doi.org/10.2307/2259301</a>
 </div>
 <div id="ref-badano2005" class="csl-entry" role="listitem">
-Badano, E. I., L. A. Cavieres, M. A. Molina-Montenegro, y C. L. Quiroz. 2005. <span>«Slope aspect influences plant association patterns in the <span>Mediterranean</span> matorral of central <span>Chile</span>»</span>. <em>Journal of Arid Environments</em> 62 (1): 93-108. <a href="https://doi.org/10.1016/j.jaridenv.2004.10.012">https://doi.org/10.1016/j.jaridenv.2004.10.012</a>.
+Badano, E. I., Cavieres, L. A., Molina-Montenegro, M. A., &amp; Quiroz, C. L. (2005). Slope aspect influences plant association patterns in the <span>Mediterranean</span> matorral of central <span>Chile</span>. <em>Journal of Arid Environments</em>, <em>62</em>(1), 93-108. <a href="https://doi.org/10.1016/j.jaridenv.2004.10.012">https://doi.org/10.1016/j.jaridenv.2004.10.012</a>
 </div>
 <div id="ref-garreaud2020" class="csl-entry" role="listitem">
-Garreaud, R. D., J. P. Boisier, R. Rondanelli, A. Montecinos, H. H. Sepúlveda, y D. Veloso-Aguila. 2020. <span>«The <span>Central Chile Mega Drought</span> (2010–2018): a climate dynamics perspective»</span>. <em>International Journal of Climatology</em> 40: 421-39. <a href="https://doi.org/10.1002/joc.6219">https://doi.org/10.1002/joc.6219</a>.
+Garreaud, R. D., Boisier, J. P., Rondanelli, R., Montecinos, A., Sepúlveda, H. H., &amp; Veloso-Aguila, D. (2020). The <span>Central Chile Mega Drought</span> (2010–2018): a climate dynamics perspective. <em>International Journal of Climatology</em>, <em>40</em>, 421-439. <a href="https://doi.org/10.1002/joc.6219">https://doi.org/10.1002/joc.6219</a>
 </div>
 <div id="ref-garridoleiva2026" class="csl-entry" role="listitem">
-Garrido-Leiva, J., L. Durán-Garate, y W. Pérez-Martínez. 2026. <span>«Topographic modulation of vegetation vigor and moisture condition in <span>Mediterranean</span> ravine ecosystems of central <span>Chile</span>»</span>. <em>Forests</em> 17 (2): 201. <a href="https://doi.org/10.3390/f17020201">https://doi.org/10.3390/f17020201</a>.
+Garrido-Leiva, J., Durán-Garate, L., &amp; Pérez-Martínez, W. (2026). Topographic modulation of vegetation vigor and moisture condition in <span>Mediterranean</span> ravine ecosystems of central <span>Chile</span>. <em>Forests</em>, <em>17</em>(2), 201. <a href="https://doi.org/10.3390/f17020201">https://doi.org/10.3390/f17020201</a>
 </div>
 <div id="ref-miranda2020" class="csl-entry" role="listitem">
-Miranda, A., A. Lara, A. Altamirano, C. Di Bella, M. E. González, y J. J. Camarero. 2020. <span>«Forest browning trends in response to drought in a highly threatened <span>Mediterranean</span> landscape of <span>South America</span>»</span>. <em>Ecological Indicators</em> 115: 106401. <a href="https://doi.org/10.1016/j.ecolind.2020.106401">https://doi.org/10.1016/j.ecolind.2020.106401</a>.
+Miranda, A., Lara, A., Altamirano, A., Di Bella, C., González, M. E., &amp; Camarero, J. J. (2020). Forest browning trends in response to drought in a highly threatened <span>Mediterranean</span> landscape of <span>South America</span>. <em>Ecological Indicators</em>, <em>115</em>, 106401. <a href="https://doi.org/10.1016/j.ecolind.2020.106401">https://doi.org/10.1016/j.ecolind.2020.106401</a>
 </div>
 <div id="ref-myers2000" class="csl-entry" role="listitem">
-Myers, N., R. A. Mittermeier, C. G. Mittermeier, G. A. B. da Fonseca, y J. Kent. 2000. <span>«Biodiversity hotspots for conservation priorities»</span>. <em>Nature</em> 403: 853-58. <a href="https://doi.org/10.1038/35002501">https://doi.org/10.1038/35002501</a>.
+Myers, N., Mittermeier, R. A., Mittermeier, C. G., Fonseca, G. A. B. da, &amp; Kent, J. (2000). Biodiversity hotspots for conservation priorities. <em>Nature</em>, <em>403</em>, 853-858. <a href="https://doi.org/10.1038/35002501">https://doi.org/10.1038/35002501</a>
 </div>
 <div id="ref-osorio2016" class="csl-entry" role="listitem">
-Osorio, F., R. Vallejos, y F. Cuevas. 2016. <em><span>SpatialPack</span>: computing the association between two spatial processes</em>. <a href="https://doi.org/10.48550/arXiv.1611.05289">https://doi.org/10.48550/arXiv.1611.05289</a>.
+Osorio, F., Vallejos, R., &amp; Cuevas, F. (2016). <em><span>SpatialPack</span>: computing the association between two spatial processes</em>. <a href="https://doi.org/10.48550/arXiv.1611.05289">https://doi.org/10.48550/arXiv.1611.05289</a>
 </div>
 <div id="ref-pebesma2004" class="csl-entry" role="listitem">
-Pebesma, E. J. 2004. <span>«Multivariable geostatistics in <span>S</span>: the gstat package»</span>. <em>Computers &amp; Geosciences</em> 30: 683-91. <a href="https://doi.org/10.1016/j.cageo.2004.03.012">https://doi.org/10.1016/j.cageo.2004.03.012</a>.
+Pebesma, E. J. (2004). Multivariable geostatistics in <span>S</span>: the gstat package. <em>Computers &amp; Geosciences</em>, <em>30</em>, 683-691. <a href="https://doi.org/10.1016/j.cageo.2004.03.012">https://doi.org/10.1016/j.cageo.2004.03.012</a>
 </div>
 <div id="ref-qgis2025" class="csl-entry" role="listitem">
-QGIS Development Team. 2025. <em><span>QGIS</span> Geographic Information System</em>. QGIS Association. <a href="https://qgis.org">https://qgis.org</a>.
+QGIS Development Team. (2025). <em><span>QGIS</span> Geographic Information System</em>. QGIS Association. <a href="https://qgis.org">https://qgis.org</a>
 </div>
 <div id="ref-quintanilla1996" class="csl-entry" role="listitem">
-Quintanilla, V. 1996. <span>«Alteraciones por el fuego en la cordillera de la <span>Costa</span> de <span>Chile</span> mediterráneo. <span>Antecedentes</span> en un parque nacional»</span>. <em>Pirineos</em> 147–148: 97-113. <a href="https://doi.org/10.3989/pirineos.1996.v147-148.139">https://doi.org/10.3989/pirineos.1996.v147-148.139</a>.
+Quintanilla, V. (1996). Alteraciones por el fuego en la cordillera de la <span>Costa</span> de <span>Chile</span> mediterráneo. <span>Antecedentes</span> en un parque nacional. <em>Pirineos</em>, <em>147–148</em>, 97-113. <a href="https://doi.org/10.3989/pirineos.1996.v147-148.139">https://doi.org/10.3989/pirineos.1996.v147-148.139</a>
 </div>
 <div id="ref-rcore2026" class="csl-entry" role="listitem">
-R Core Team. 2026. <em>R: A language and environment for statistical computing</em>. R Foundation for Statistical Computing. <a href="https://www.R-project.org/">https://www.R-project.org/</a>.
+R Core Team. (2026). <em>R: A language and environment for statistical computing</em>. R Foundation for Statistical Computing. <a href="https://www.R-project.org/">https://www.R-project.org/</a>
 </div>
 <div id="ref-rukhin2008" class="csl-entry" role="listitem">
-Rukhin, A. L., y R. Vallejos. 2008. <span>«Codispersion coefficients for spatial and temporal series»</span>. <em>Statistics &amp; Probability Letters</em> 78 (11): 1290-300. <a href="https://doi.org/10.1016/j.spl.2007.11.017">https://doi.org/10.1016/j.spl.2007.11.017</a>.
+Rukhin, A. L., &amp; Vallejos, R. (2008). Codispersion coefficients for spatial and temporal series. <em>Statistics &amp; Probability Letters</em>, <em>78</em>(11), 1290-1300. <a href="https://doi.org/10.1016/j.spl.2007.11.017">https://doi.org/10.1016/j.spl.2007.11.017</a>
 </div>
 </div>
 
@@ -952,13 +965,45 @@ Rukhin, A. L., y R. Vallejos. 2008. <span>«Codispersion coefficients for spatia
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Mariana dos Santos Moreno · <a href="https://github.com/runaweay">github.com/runaweay</a></p>
+<p>Mariana dos Santos Moreno - <a href="https://github.com/runaweay">@runaweay</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
