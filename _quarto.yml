@@ -20,6 +20,7 @@ website:
   repo-url: https://github.com/runaweay/teledeteccion_ambiental
   search: false                                    #sin buscador
   navbar:
+    background: light                              #barra clara, sin el azul por defecto
     left:
       - href: index.qmd
         text: Inicio
