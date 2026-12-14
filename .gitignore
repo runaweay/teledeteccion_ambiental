@@ -25,3 +25,8 @@ _to_delete/
 
 **/*.quarto_ipynb
 .Rproj.user
+
+# Material del curso (Dr. Marcelo D. Miranda): no se publica
+taller_*/data/
+taller_1/informe/enunciado_taller_1.pdf
+taller_*/scripts/curso_*.R
