@@ -4,17 +4,38 @@ subtitle: "Taller 2 - AGR-3019 Teledetección Ambiental (Dr. Marcelo D. Miranda)
 author:
   - name: Mariana dos Santos Moreno
     url: https://github.com/runaweay
+date: last-modified
+date-format: long
 ---
 
 ::: {.callout-note appearance="minimal"}
-📄 Informe completo: [taller_2_informe.pdf](informe/taller_2_informe.pdf). Código y datos: [repositorio](https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_2).
+📄 Informe completo: [taller_2_informe.pdf](informe/taller_2_informe.pdf). Código: [repositorio](https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_2).
 :::
 
+::: {.callout-warning}
+## Datos del curso
+
+Los datos fueron entregados por el Dr. Marcelo D. Miranda en el curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
+:::
+
+::: {.callout-note}
 ## 🙋🏻 Pregunta
 
 Cómo se distribuyen los árboles en una ladera de exposición norte de la cuenca Aguas de Ramón (precordillera de Santiago)? El patrón cambia según el vigor (NDVI) de los árboles, y qué papel tiene la topografía?
+:::
 
-![Ladera estudiada, árboles analizados y NDVI de Sentinel-2 (10 m). Elaborado en QGIS. Elaboración: [github.com/runaweay](https://github.com/runaweay)](figures/fig1_area_estudio.png){#fig-area width="627"}
+![Ladera estudiada, árboles analizados y NDVI de Sentinel-2 (10 m). Elaborado en QGIS. Elaboración: \@runaweay.](figures/fig1_area_estudio.png){#fig-area width="627"}
+
+::: {.column-margin}
+**Glosario**
+
+- **CSR** - aleatoriedad espacial completa.
+- **Densidad Kernel** - número de árboles por hectárea, suavizado en el espacio.
+- **Índice de Morisita** - mayor que 1 indica agregación.
+- **Función L** - versión de la K de Ripley; sobre la envolvente indica agregación y bajo ella, regularidad.
+- **Envolvente** - rango de 100 simulaciones bajo CSR.
+- **Modelo inhomogéneo** - considera que la densidad de árboles cambia en la ladera.
+:::
 
 ## 📊 Datos
 
@@ -22,27 +43,27 @@ Los datos fueron entregados en el curso, incluyendo 413 árboles georreferenciad
 
 ## 🧪 Metodología
 
-- **Grupos:** Grupo 1 = todos los árboles (n = 413); Grupo 2 = tres subgrupos definidos por los percentiles 33 y 66 del NDVI de Sentinel-2 (2a: bajo; 2b: medio; 2c: alto).
-- **Análisis:** cuadrantes y prueba χ^2^ de aleatoriedad espacial completa (CSR), densidad Kernel, índice de Morisita y funciones K y L de Ripley, incluido un modelo de Poisson inhomogéneo (paquete `spatstat`).
-- **Scripts:** `01_patrones_puntos.R`, a partir del script del curso `curso_k_l_ripley.R`.
+- **Grupos** - Grupo 1 = todos los árboles (n = 413); Grupo 2 = tres subgrupos definidos por los percentiles 33 y 66 del NDVI de Sentinel-2 (2a: bajo; 2b: medio; 2c: alto).
+- **Análisis** - cuadrantes y prueba χ^2^ de aleatoriedad espacial completa (CSR), densidad Kernel, índice de Morisita y funciones K y L de Ripley, incluido un modelo de Poisson inhomogéneo (paquete `spatstat`).
+- **Scripts** - `01_patrones_puntos.R`, a partir del script del curso `curso_k_l_ripley.R`.
 
 ## 🔢 Resultados
 
 La intensidad media fue de 41,5 árboles/ha, pero varió entre \~7 y más de 100 árboles/ha, y la hipótesis CSR se rechazó (χ^2^ = 24,8; p = 0,003).
 
-![Densidad Kernel (σ = 10 m; árboles/ha) del conjunto total y de cada subgrupo de NDVI. Elaboración: [github.com/runaweay](https://github.com/runaweay)](figures/fig3_densidad_kernel.png){#fig-kernel}
+![Densidad Kernel (σ = 10 m; árboles/ha) del conjunto total y de cada subgrupo de NDVI. Elaboración: \@runaweay.](figures/fig3_densidad_kernel.png){#fig-kernel}
 
 La función L mostró agregación entre 20 y 60 m y regularidad entre 2 y 6 m. Con el modelo inhomogéneo, que considera la variación de intensidad, la agregación desapareció, pues se explica sobre todo por la heterogeneidad del sitio, no necesariamente por interacción entre árboles.
 
-![Función L(r) - r (línea negra) y envolventes de 100 simulaciones (gris) = arriba, modelo homogéneo; abajo, inhomogéneo. Elaboración: [github.com/runaweay](https://github.com/runaweay)](figures/fig5_funcion_l_envolventes.png){#fig-l}
+![Función L(r) - r (línea negra) y envolventes de 100 simulaciones (gris) = arriba, modelo homogéneo; abajo, inhomogéneo. Elaboración: \@runaweay.](figures/fig5_funcion_l_envolventes.png){#fig-l}
 
 Los tres subgrupos de NDVI fueron más agregados que el total (Morisita hasta 2,5-4,4) y ocuparon sectores distintos de la ladera. Solo el subgrupo de NDVI alto (2c) mantuvo agregación entre 8 y 47 m después de corregir por intensidad.
 
-![Índice de Morisita según el diámetro del cuadrante. Elaboración: [github.com/runaweay](https://github.com/runaweay)](figures/fig4_morisita.png){#fig-morisita width="496"}
+![Índice de Morisita según el diámetro del cuadrante. Elaboración: \@runaweay.](figures/fig4_morisita.png){#fig-morisita width="496"}
 
 La pendiente fue la variable topográfica más relacionada con los patrones, dado que los árboles de NDVI alto ocuparon los sectores más suaves (mediana 32%) y los de NDVI bajo, los más abruptos (mediana 50%). La elevación tuvo un efecto débil.
 
-![Árboles según (a) la pendiente y (b) el subgrupo de NDVI. Elaborado en QGIS. Elaboración: [github.com/runaweay](https://github.com/runaweay)](figures/fig8_pendiente_subgrupos.png){#fig-pendiente width="589"}
+![Árboles según (a) la pendiente y (b) el subgrupo de NDVI. Elaborado en QGIS. Elaboración: \@runaweay.](figures/fig8_pendiente_subgrupos.png){#fig-pendiente width="589"}
 
 ## 📝 Conclusiones
 

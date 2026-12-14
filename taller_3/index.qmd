@@ -6,7 +6,9 @@ author:
     url: https://github.com/runaweay
     affiliation: Doctorado en Ciencias de la Agricultura y la Naturaleza, PUC Chile
 date: last-modified
+date-format: long
 bibliography: references.bib
+csl: apa.csl
 ---
 
 ```{r}
@@ -20,7 +22,13 @@ val <- tab("validacion.csv"); nf <- tab("tabla_ndvi_fino.csv")
 ```
 
 ::: {.callout-note appearance="minimal"}
-📄 Informe completo entregado: [taller_3_informe.docx](informe/taller_3_informe.docx). Código y datos: [repositorio](https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_3).
+📄 Informe completo entregado: [taller_3_informe.docx](informe/taller_3_informe.docx). Código: [repositorio](https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_3).
+:::
+
+::: {.callout-warning}
+## Datos del curso
+
+Los datos fueron entregados por el Dr. Marcelo D. Miranda en el curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
 :::
 
 ## 🌄 Contexto
@@ -31,9 +39,20 @@ El Parque Nacional La Campana (comunas de Olmué e Hijuelas, Región de Valpara�
 
 ```{=html}
 <!-- Foto del parque: guardar en figures/fotos/ y descomentar
-![Parque Nacional La Campana. Foto: [github.com/runaweay](https://github.com/runaweay)](figures/fotos/la_campana.jpg){width=80%}
+![Parque Nacional La Campana. Foto: \@runaweay.](figures/fotos/la_campana.jpg){width=80%}
 -->
 ```
+
+::: {.column-margin}
+**Glosario**
+
+- **Variograma** - cuánto difieren dos puntos según la distancia entre ellos.
+- **Pepita (C0)** - diferencia entre puntos muy cercanos.
+- **Meseta (C)** - valor donde el variograma se estabiliza.
+- **Rango** - distancia hasta la que los puntos se parecen.
+- **Codispersión (ρ)** - asociación entre dos variables según la distancia.
+- **Efecto agujero** - el variograma sube y vuelve a bajar.
+:::
 
 ## 📊 Datos
 
@@ -49,27 +68,27 @@ Se eliminaron `r val$detalle[nrow(val)]` puntos sin NDVI; quedan **`r t1$n[1]`**
 
 ```{r}
 #| label: fig-mapa
-#| fig-cap: "(a) NDVI y (b) clases de NDVI con los puntos analizados. Elaborado en QGIS. Elaboración: [github.com/runaweay](https://github.com/runaweay)"
+#| fig-cap: "(a) NDVI y (b) clases de NDVI con los puntos analizados. Elaborado en QGIS. Elaboración: \\@runaweay."
 include_graphics("figures/fig1_mapa_qgis.png")
 ```
 
 ## 🧪 Metodología
 
-- **Exploración:** estadística descriptiva; como la elevación no es normal (Shapiro-Wilk, p \< 0,01), las clases se compararon con la prueba de Mann–Whitney.
-- **Variogramas de la elevación:** extensión de 8.500 m (≈ 2/3 de la distancia máxima entre puntos) y grano de 850 m, en forma omnidireccional y en cuatro direcciones (0°, 45°, 90° y 135°; tolerancia ± 22,5°).
-- **Modelos:** esférico, exponencial y gaussiano, ajustados primero a mano y luego con `fit.variogram` [gstat; @pebesma2004]; se eligió el de menor RMSE.
-- **Asociación NDVI-elevación:** variogramas cruzados y coeficiente de codispersión, ρ(h) = γ~NDVI,elev~ / √(γ~NDVI~×γ~elev~) [@rukhin2008; @osorio2016].
-- **Herramientas:** R [@rcore2026], a partir del script del curso, y QGIS para la cartografía [@qgis2025].
+- **Exploración** - estadística descriptiva; como la elevación no es normal (Shapiro-Wilk, p \< 0,01), las clases se compararon con la prueba de Mann–Whitney.
+- **Variogramas de la elevación** - extensión de 8.500 m (≈ 2/3 de la distancia máxima entre puntos) y grano de 850 m, en forma omnidireccional y en cuatro direcciones (0°, 45°, 90° y 135°; tolerancia ± 22,5°).
+- **Modelos** - esférico, exponencial y gaussiano, ajustados primero a mano y luego con `fit.variogram` [gstat; @pebesma2004]; se eligió el de menor RMSE.
+- **Asociación NDVI-elevación** - variogramas cruzados y coeficiente de codispersión, ρ(h) = γ~NDVI,elev~ / √(γ~NDVI~×γ~elev~) [@rukhin2008; @osorio2016].
+- **Herramientas** - R [@rcore2026], a partir del script del curso, y QGIS para la cartografía [@qgis2025].
 
 ## 🔢 Resultados
 
-### 1. Qué estructura espacial tiene la elevación?
+### Qué estructura espacial tiene la elevación?
 
 La clase 2 está más alta (media `r fmt(t1$media[3])` m) que la clase 5 (`r fmt(t1$media[5])` m), que además es más homogénea (DE `r fmt(t1$de[5])` m frente a `r fmt(t1$de[3])` m; Mann–Whitney, p \< 0,001).
 
 ```{r}
 #| label: fig-box
-#| fig-cap: "Elevación y NDVI por conjunto. Elaboración: [github.com/runaweay](https://github.com/runaweay)"
+#| fig-cap: "Elevación y NDVI por conjunto. Elaboración: \\@runaweay."
 include_graphics("figures/fig2_boxplots.png")
 ```
 
@@ -77,15 +96,15 @@ En los tres conjuntos, los puntos cercanos tienen elevaciones casi iguales (efec
 
 ```{r}
 #| label: fig-dir
-#| fig-cap: "Variogramas direccionales de la elevación. Elaboración: [github.com/runaweay](https://github.com/runaweay)"
+#| fig-cap: "Variogramas direccionales de la elevación. Elaboración: \\@runaweay."
 include_graphics("figures/fig4_direccionales.png")
 ```
 
-### 2. Cómo cambia la estructura entre conjuntos?
+### Cómo cambia la estructura entre conjuntos?
 
 ```{r}
 #| label: fig-vario
-#| fig-cap: "Variogramas de la elevación y modelo ajustado. C0 = efecto pepita y C = meseta, en miles de m². Elaboración: [github.com/runaweay](https://github.com/runaweay)"
+#| fig-cap: "Variogramas de la elevación y modelo ajustado. C0 = efecto pepita y C = meseta, en miles de m². Elaboración: \\@runaweay."
 include_graphics("figures/fig3_variogramas.png")
 ```
 
@@ -101,11 +120,11 @@ kable(data.frame(t2$conjunto, modelo_es[t2$modelo], fmt(t2$nugget), fmt(t2$meset
 
 En los tres conjuntos la razón pepita/meseta es menor al 5%, sugeriendo dependencia espacial fuerte. Al filtrar por vigor, el tamaño de los "parches" de elevación baja de \> 9 km (todo el parque) a \~`r fmt(t2$rango_practico[2]/1000, 1)` km (clase 2) y \~`r fmt(t2$rango_practico[3]/1000, 1)` km (clase 5). Solo la clase 5 alcanza una meseta similar a su varianza, pues ocupa un rango altitudinal estrecho en la parte baja del parque, mientras que la clase 2 recorre casi todo el gradiente.
 
-### 3. Cómo se relacionan NDVI y elevación?
+### Cómo se relacionan NDVI y elevación?
 
 ```{r}
 #| label: fig-codisp
-#| fig-cap: "Variograma cruzado y codispersión NDVI–elevación. Elaboración: [github.com/runaweay](https://github.com/runaweay)"
+#| fig-cap: "Variograma cruzado y codispersión NDVI–elevación. Elaboración: \\@runaweay."
 include_graphics("figures/fig5_cruzado_codispersion.png")
 ```
 
@@ -113,7 +132,7 @@ La relación es negativa (más alto, menos verde), pero solo es fuerte a escala 
 
 ```{r}
 #| label: fig-codir
-#| fig-cap: "Codispersión NDVI–elevación por dirección. Elaboración: [github.com/runaweay](https://github.com/runaweay)"
+#| fig-cap: "Codispersión NDVI–elevación por dirección. Elaboración: \\@runaweay."
 include_graphics("figures/fig6_codispersion_direccional.png")
 ```
 
@@ -121,13 +140,13 @@ A escala fina (grano de 200 m, como en el ejercicio de clases), el NDVI de la cl
 
 ```{r}
 #| label: fig-ndvi
-#| fig-cap: "NDVI a escala fina en las clases 2 y 5. Elaboración: [github.com/runaweay](https://github.com/runaweay)"
+#| fig-cap: "NDVI a escala fina en las clases 2 y 5. Elaboración: \\@runaweay."
 include_graphics("figures/fig7_ndvi_escala_fina.png")
 ```
 
 ```{=html}
 <!-- Capturas del trabajo en QGIS: guardar en figures/fotos/ y descomentar
-![Proyecto en QGIS. Elaboración: [github.com/runaweay](https://github.com/runaweay)](figures/fotos/qgis_proyecto.png){width=90%}
+![Proyecto en QGIS. Elaboración: \@runaweay.](figures/fotos/qgis_proyecto.png){width=90%}
 -->
 ```
 

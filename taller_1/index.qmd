@@ -4,17 +4,39 @@ subtitle: "Taller 1 - AGR-3019 Teledetección Ambiental (Dr. Marcelo D. Miranda)
 author:
   - name: Mariana dos Santos Moreno
     url: https://github.com/runaweay
+date: last-modified
+date-format: long
 ---
 
 ::: {.callout-note appearance="minimal"}
-📄 Informe completo (en portugués): [taller_1_informe.pdf](informe/taller_1_informe.pdf). Código y datos: [repositorio](https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_1).
+📄 Informe completo (en portugués): [taller_1_informe.pdf](informe/taller_1_informe.pdf). Código: [repositorio](https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_1).
 :::
 
+::: {.callout-warning}
+## Datos del curso
+
+Los datos fueron entregados por el Dr. Marcelo D. Miranda en el curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
+:::
+
+::: {.callout-note}
 ## 🙋🏻 Pregunta
 
 Las reflectancias de Sentinel-2 MSI y Landsat 8 OLI son comparables en la cuenca Aguas de Ramón (precordillera de Santiago), tanto en la cuenca completa como en los polígonos dominados por quillay (*Quillaja saponaria*, QS) y peumo (*Cryptocarya alba*, CA)? Cómo responden el NDVI y el NDWI de las especies arbóreas?
+:::
 
-![Composición RGB de Sentinel-2 (B4-B3-B2), verano de 2020. Elaboración: [github.com/runaweay](https://github.com/runaweay)](figures/rgb_b4_b3_b2_s2.png){#fig-area width="561"}
+![Composición RGB de Sentinel-2 (B4-B3-B2), verano de 2020. Elaboración: \@runaweay.](figures/rgb_b4_b3_b2_s2.png){#fig-area width="561"}
+
+::: {.column-margin}
+**Glosario**
+
+- **NDVI** - índice de vegetación de diferencia normalizada.
+- **NDWI** - índice de agua de diferencia normalizada (Gao).
+- **NIR** - infrarrojo cercano.
+- **SWIR** - infrarrojo de onda corta.
+- **RMSE** - raíz del error cuadrático medio.
+- **D de Kolmogorov-Smirnov** - mayor distancia entre dos distribuciones.
+- **η² parcial** - parte de la variación explicada por un factor.
+:::
 
 ## 📊 Datos
 
@@ -22,33 +44,33 @@ Los datos fueron entregados en el curso, incluyendo una imagen Sentinel-2 (12 ba
 
 ## 🧪 Metodología
 
-- **Preguntas 1 y 2:** seis bandas equivalentes (azul, verde, rojo, NIR, SWIR1 y SWIR2) comparadas píxel a píxel, tras remuestrear Sentinel-2 a la grilla de 30 m de Landsat 8 (promedio). Métricas: correlación (r), pendiente, sesgo y RMSE; estadístico D de Kolmogorov-Smirnov; y agregación a 90 y 150 m para separar desalineación geométrica de diferencias radiométricas.
-- **Pregunta 3:** NDVI y NDWI (Gao) con Sentinel-2, usando el polígono como unidad muestral para evitar pseudorreplicación. Kruskal-Wallis entre especies y modelo lineal índice \~ cobertura + especie.
-- **Scripts:** `01_estadistica_sentinel2.R` y `02_estadistica_landsat8.R` (estadística descriptiva, a partir del script base del curso) y `03_comparacion_sensores.R` (comparaciones y pruebas).
+- **Preguntas 1 y 2** - seis bandas equivalentes (azul, verde, rojo, NIR, SWIR1 y SWIR2) comparadas píxel a píxel, tras remuestrear Sentinel-2 a la grilla de 30 m de Landsat 8 (promedio). Métricas: correlación (r), pendiente, sesgo y RMSE; estadístico D de Kolmogorov-Smirnov; y agregación a 90 y 150 m para separar desalineación geométrica de diferencias radiométricas.
+- **Pregunta 3** - NDVI y NDWI (Gao) con Sentinel-2, usando el polígono como unidad muestral para evitar pseudorreplicación. Kruskal-Wallis entre especies y modelo lineal índice \~ cobertura + especie.
+- **Scripts** - `01_estadistica_sentinel2.R` y `02_estadistica_landsat8.R` (estadística descriptiva, a partir del script base del curso) y `03_comparacion_sensores.R` (comparaciones y pruebas).
 
 ## 🔢 Resultados
 
-### 1. Escala de cuenca
+### Escala de cuenca
 
 La concordancia entre sensores fue baja (r = 0,10-0,52). Landsat 8 mostró un sesgo negativo sistemático en todas las bandas (-0,023 a -0,034 de reflectancia) y errores relativos de 34-70%. Agregar los píxeles no mejoró la correlación ni redujo el sesgo: las diferencias son sobre todo radiométricas.
 
-![Sentinel-2 (remuestreado a 30 m) frente a Landsat 8 por banda en la cuenca. Línea discontinua: 1:1; línea roja: regresión. Elaboración: [github.com/runaweay](https://github.com/runaweay)](figures/p1_dispersion_cuenca.png){#fig-dispersion width="576"}
+![Sentinel-2 (remuestreado a 30 m) frente a Landsat 8 por banda en la cuenca. Línea discontinua: 1:1; línea roja: regresión. Elaboración: \@runaweay.](figures/p1_dispersion_cuenca.png){#fig-dispersion width="576"}
 
 El SWIR fue la región más comparable, dado que a 150 m su pendiente se acercó a 1 (0,96), con un desplazamiento constante. El NIR fue el menos comparable (r = 0,02 a 150 m), porque en Landsat 8 está dominado por el sombreado topográfico.
 
-![Banda NIR con la misma escala: Sentinel-2 B8 remuestreada a 30 m y Landsat 8 B5. Elaboración: [github.com/runaweay](https://github.com/runaweay)](figures/p1_nir_mismaescala.png){#fig-nir width="530"}
+![Banda NIR con la misma escala: Sentinel-2 B8 remuestreada a 30 m y Landsat 8 B5. Elaboración: \@runaweay.](figures/p1_nir_mismaescala.png){#fig-nir width="530"}
 
-### 2. Polígonos de quillay y peumo
+### Polígonos de quillay y peumo
 
 La concordancia siguió baja (r = 0,15-0,47), pero el patrón cambió, visto que el SWIR, la región más concordante en la cuenca, perdió desempeño (r ≈ 0,37-0,41) y, en el peumo, el sesgo casi se duplicó. La comparabilidad entre sensores depende de la escala.
 
-![Sentinel-2 frente a Landsat 8 en los polígonos de peumo (CA) y quillay (QS). Elaboración: [github.com/runaweay](https://github.com/runaweay)](figures/p2_dispersion_qs_ca.png){#fig-qs-ca width="589"}
+![Sentinel-2 frente a Landsat 8 en los polígonos de peumo (CA) y quillay (QS). Elaboración: \@runaweay.](figures/p2_dispersion_qs_ca.png){#fig-qs-ca width="589"}
 
-### 3. NDVI y NDWI por especie
+### NDVI y NDWI por especie
 
 El NDVI difirió entre especies (Kruskal-Wallis, H = 17,2; p \< 0,001), pero la cobertura del dosel explicó más variación (η^~2~^ parcial = 0,34) que la especie (η^2^ parcial = 0,09). Con igual cobertura, el peumo superó al litre. El NDWI no difirió entre especies.
 
-![NDVI y NDWI (Sentinel-2) por especie dominante; cada observación es la media de un polígono. LC: litre; QS: quillay; CA: peumo; ES: espino. Elaboración: [github.com/runaweay](https://github.com/runaweay)](figures/p3_boxplot_indices_especie.png){#fig-especies width="615"}
+![NDVI y NDWI (Sentinel-2) por especie dominante; cada observación es la media de un polígono. LC: litre; QS: quillay; CA: peumo; ES: espino. Elaboración: \@runaweay.](figures/p3_boxplot_indices_especie.png){#fig-especies width="615"}
 
 ## 📝 Conclusiones
 
