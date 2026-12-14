@@ -5,9 +5,17 @@ author:
   - name: Mariana dos Santos Moreno
     url: https://github.com/runaweay
     affiliation: Doctorado en Ciencias de la Agricultura y la Naturaleza, PUC Chile
+date: last-modified
+date-format: long
 ---
 
 Portafolio de los talleres del curso AGR-3019 Teledetección Ambiental, dictado por el Dr. Marcelo D. Miranda. Cada taller analiza, con imágenes satelitales y datos geoespaciales de Chile central, un aspecto distinto de la estructura espacial de la vegetación mediterránea.
+
+::: {.callout-warning}
+## Datos del curso
+
+Los datos y los enunciados fueron entregados por el Dr. Marcelo D. Miranda en el curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
+:::
 
 | Taller | Pregunta | Área | Métodos |
 |------------------|------------------|------------------|------------------|
@@ -15,4 +23,4 @@ Portafolio de los talleres del curso AGR-3019 Teledetección Ambiental, dictado 
 | [2. Patrones de puntos](taller_2/index.qmd) | ¿Cómo se distribuyen los árboles en una ladera y qué papel tienen el NDVI y la topografía? | Ladera norte, Aguas de Ramón | Cuadrantes, Kernel, Morisita, funciones K y L de Ripley |
 | [3. Variogramas](taller_3/index.qmd) | ¿A qué distancias se organiza la elevación y cómo se asocia con el NDVI? | PN La Campana | Variogramas, modelos teóricos, codispersión |
 
-Cada página resume la pregunta, los datos, los métodos y los principales resultados, con enlace al informe completo. El código y los datos están en el [repositorio](https://github.com/runaweay/teledeteccion_ambiental).
+Cada página resume la pregunta, los datos, los métodos y los principales resultados, con enlace al informe completo. El código está en el [repositorio](https://github.com/runaweay/teledeteccion_ambiental).
