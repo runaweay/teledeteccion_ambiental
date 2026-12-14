@@ -1,3 +1,6 @@
+#Configuración del sitio web del curso (Quarto)
+#Al renderizar, todo el HTML queda en docs/, que GitHub Pages publica en
+#https://runaweay.github.io/teledeteccion_ambiental/
 project:
   type: website
   output-dir: docs
@@ -15,6 +18,7 @@ project:
 website:
   title: "Teledetección Ambiental - AGR-3019"
   repo-url: https://github.com/runaweay/teledeteccion_ambiental
+  search: false                                    #sin buscador
   navbar:
     left:
       - href: index.qmd
@@ -26,15 +30,17 @@ website:
       - href: taller_3/index.qmd
         text: "Taller 3 - Variogramas"
   page-footer:
-    center: "Mariana dos Santos Moreno · [github.com/runaweay](https://github.com/runaweay)"
+    center: "Mariana dos Santos Moreno - [\\@runaweay](https://github.com/runaweay)"
 
 format:
   html:
-    theme: cosmo
     lang: es
     toc: true
     toc-title: "Contenido"
     fig-align: center
+    lightbox: true                 #las figuras se amplían al hacer clic
+    code-fold: true
+    code-summary: "Ver código"
 
 execute:
   echo: false
