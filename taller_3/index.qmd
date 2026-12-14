@@ -133,9 +133,9 @@ include_graphics("figures/fig7_ndvi_escala_fina.png")
 
 ## 📝 Conclusiones
 
-- La elevación es una variable **estable en el espacio** (pepita ≈ 0) que organiza el parque como un gradiente de varios kilómetros, orientado sobre todo E–O y NO–SE.
-- El **vigor alto** (clase 5) se concentra en quebradas y laderas bajas del sector occidental; el **vigor bajo** (clase 2), en los sectores altos del oriente.
-- La relación inversa NDVI–elevación es un fenómeno **de paisaje**. Dentro de cada clase, el vigor depende de controles más finos, como la exposición de la ladera, el suelo y disturbios como el fuego y la sequía [@quintanilla1996; @miranda2020].
+- La elevación es una variable estable en el espacio (pepita ≈ 0) que organiza el parque como un gradiente de varios kilómetros, orientado sobre todo E–O y NO–SE.
+- El vigor alto (clase 5) se concentra en quebradas y laderas bajas del sector occidental; el vigor bajo (clase 2), en los sectores altos del oriente.
+- La relación inversa NDVI–elevación es un fenómeno de paisaje. Dentro de cada clase, el vigor depende de controles más finos, como la exposición de la ladera, el suelo y disturbios como el fuego y la sequía [@quintanilla1996; @miranda2020].
 - Limitaciones: una sola fecha de NDVI, un grano de 850 m y una tendencia regional de la elevación que no fue removida.
 
 ## 📚 Referencias
