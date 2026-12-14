@@ -20,7 +20,7 @@ Sentinel-2 y Landsat 8 ofrecen juntos imágenes de 10 a 30 m cada menos de cinco
 ::: {.callout-warning}
 ## Datos del curso
 
-Los datos fueron entregados por el Dr. Marcelo D. Miranda en el curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
+Los datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
 :::
 
 ::: {.callout-note}
@@ -94,7 +94,7 @@ El NDVI resume el vigor de la vegetación y el NDWI, el agua del dosel. El NDVI 
 - Combinar ambos sensores en terreno montañoso requiere armonización radiométrica y corrección topográfica.
 - En verano, la señal espectral de la vegetación esclerófila depende principalmente de la estructura del dosel, más que de la especie.
 
-El informe completo, en portugués, está en [taller_1_informe.pdf](informe/taller_1_informe.pdf), y el código, en el [repositorio](https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_1).
+El código está en el [repositorio](https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_1).
 
 ## 📚 Referencias
 

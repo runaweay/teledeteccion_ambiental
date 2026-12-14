@@ -20,7 +20,7 @@ En Chile central, las laderas de exposición norte reciben más radiación, son 
 ::: {.callout-warning}
 ## Datos del curso
 
-Los datos fueron entregados por el Dr. Marcelo D. Miranda en el curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
+Los datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
 :::
 
 ::: {.callout-note}
@@ -95,7 +95,7 @@ La pendiente fue la variable topográfica más relacionada con los patrones, dad
 - La agregación, por sí sola, no es evidencia de interacción ecológica entre individuos.
 - El vigor de los árboles se ordena con la pendiente, con más NDVI en los sectores suaves y menos en los abruptos.
 
-El informe completo está en [taller_2_informe.pdf](informe/taller_2_informe.pdf), con la discusión y las referencias, y el código, en el [repositorio](https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_2).
+El código está en el [repositorio](https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_2).
 
 ## 📚 Referencias
 

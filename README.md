@@ -4,7 +4,7 @@
 
 Portafolio de los tres talleres del curso AGR-3019 Teledetección Ambiental (PUC Chile, 2.º semestre 2026), con imágenes satelitales y datos geoespaciales de la vegetación mediterránea de Chile central.
 
-⚠️ **Los datos, los enunciados y los scripts base del curso no están en este repositorio**, pues fueron entregados por el profesor y no son de mi autoría. Aquí están solo el código, las tablas de resultados, las figuras y los informes que elaboré. ⚠️
+⚠️ **Los datos, los enunciados y los scripts base del curso no están en este repositorio**, pues fueron entregados por el profesor y no son de mi autoría. Aquí están solo el código, las tablas de resultados, y las figuras que elaboré. ⚠️
 
 > Para ver los resultados, ir al sitio <https://runaweay.github.io/teledeteccion_ambiental/>. Allí están el contexto, los métodos, las figuras, las conclusiones y las referencias de cada taller.
 
@@ -37,7 +37,6 @@ teledeteccion_ambiental/
     ├── output/              #tablas de resultados (.csv)
     ├── figures/             #figuras (.png)
     ├── qgis/                #proyecto QGIS (rutas relativas a data/raw)
-    ├── informe/             #informe entregado
     └── renv/, renv.lock     #versiones de los paquetes
 ```
 

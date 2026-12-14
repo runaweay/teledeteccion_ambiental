@@ -36,7 +36,7 @@ El Parque Nacional La Campana (comunas de Olmué e Hijuelas, Región de Valpara�
 ::: {.callout-warning}
 ## Datos del curso
 
-Los datos fueron entregados por el Dr. Marcelo D. Miranda en el curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
+Los datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
 :::
 
 ::: {.callout-note}
@@ -169,7 +169,7 @@ include_graphics("figures/fig7_ndvi_escala_fina.png")
 - La relación inversa NDVI–elevación es un fenómeno de paisaje. Dentro de cada clase, el vigor depende de controles más finos, como la exposición de la ladera, el suelo y disturbios como el fuego y la sequía [@quintanilla1996; @miranda2020].
 - Las limitaciones son una sola fecha de NDVI, un grano de 850 m y una tendencia regional de la elevación que no fue removida.
 
-El informe completo está en [taller_3_informe.docx](informe/taller_3_informe.docx), y el código, en el [repositorio](https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_3).
+El código está en el [repositorio](https://github.com/runaweay/teledeteccion_ambiental/tree/main/taller_3).
 
 ## 📚 Referencias
 
