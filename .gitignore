@@ -30,3 +30,6 @@ _to_delete/
 taller_*/data/
 taller_1/informe/enunciado_taller_1.pdf
 taller_*/scripts/curso_*.R
+
+# Informes entregados: no se publican
+taller_*/informe/
